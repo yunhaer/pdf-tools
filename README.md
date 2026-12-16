@@ -1,6 +1,6 @@
 # 📄 무료 PDF 보안 도구 — 합치기 · 분할 · 페이지 정리 · 압축 · 이미지↔PDF (웹도구 5호)
 
-**배포 예정 주소: <https://yunhaer.github.io/pdf-tools/>** (GitHub Pages, `main` 브랜치 루트 — **아직 배포하지 않음: 제작·검증 완료 상태**)
+**배포 주소 (2026-12-17 배포·라이브 검증 완료): <https://yunhaer.github.io/pdf-tools/>** (GitHub Pages, `main` 브랜치 루트, Enforce HTTPS 켜짐)
 `canonical`·`og:url`·`og:image`·`robots.txt`·`sitemap.xml`·JSON-LD가 모두 이 주소 기준으로 맞춰져 있습니다.
 
 계약서·신분증 사본·이력서·세금 서류를 **외부 서버에 올리지 않고 100% 브라우저 안에서만** 처리하는 올인원 PDF 도구입니다.
@@ -153,7 +153,12 @@ python3 web-tools/pdf-tools-tests/make_og.py
 | 오프라인 | 엔진 캐시 후 `offline` 전환 → PDF 열기·썸네일·추출 | 정상 동작 |
 | 폴백 | jsDelivr 차단 → unpkg | pdf-lib·pdf.js 모두 unpkg 에서 로드·동작 |
 
-## 7. 배포하기 (아직 배포하지 않음 — 제작·검증만 완료)
+## 7. 배포 상태 (2026-12-17 배포 완료) / 다시 배포하는 방법
+
+- 배포 상태: **2026-12-17 배포 완료** — 공개 저장소 `yunhaer/pdf-tools`, `main` / `/ (root)`, Enforce HTTPS 켜짐.
+- 라이브 확인: `/`·`privacy.html`·`robots.txt`·`sitemap.xml`·`og-image.png` 모두 HTTP 200, 로컬 파일과 MD5 동일.
+- 라이브 브라우저 검증(Playwright Chromium, 실제 URL): 합치기·분할·이미지→PDF 실행 + 콘솔 오류·페이지 오류·실패 요청 0건 (`web-tools/pdf-tools-tests/live_check.py`, 결과 `web-tools/pdf-tools-live-2026-12-17/live-report.json`, LIVE RUN PASS 30 / FAIL 0).
+- 다시 올릴 때:
 
 1. `yunhaer` 계정에 `pdf-tools` 저장소를 만들고 이 폴더의 파일을 `main` 루트에 올립니다.
    ```bash
