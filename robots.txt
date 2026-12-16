@@ -1,0 +1,5 @@
+# PDF 보안 도구 (합치기·분할·페이지 정리·압축·이미지↔PDF)
+User-agent: *
+Allow: /
+
+Sitemap: https://yunhaer.github.io/pdf-tools/sitemap.xml

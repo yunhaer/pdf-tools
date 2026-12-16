@@ -1,0 +1,2709 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>무료 PDF 합치기·분할·압축·페이지 정리 | 서버 전송 없음</title>
+<meta name="description" content="PDF 합치기·분할·페이지 정리·용량 압축·이미지↔PDF 변환을 설치 없이 무료로. 계약서와 신분증 사본을 서버에 올리지 않고 브라우저 안에서만 처리하는 보안 PDF 도구입니다. 진행률 표시와 ZIP 일괄 저장을 지원합니다.">
+<meta name="keywords" content="PDF 합치기,PDF 분할,PDF 페이지 삭제,PDF 회전,PDF 압축,PDF 용량 줄이기,PDF 이미지 변환,이미지 PDF 변환,JPG PDF,PDF 합치는 법,PDF 보안,서버 전송 없는 PDF,무료 PDF 도구,브라우저 PDF 편집">
+<meta name="author" content="PDF 보안 도구">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#1d4ed8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#080c16" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://yunhaer.github.io/pdf-tools/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Cpath d='M19 14h18l9 9v27H19z' fill='%23fff'/%3E%3Cpath d='M37 14v9h9' fill='%23bfdbfe'/%3E%3Crect x='24' y='31' width='17' height='3' rx='1.5' fill='%231d4ed8'/%3E%3Crect x='24' y='38' width='12' height='3' rx='1.5' fill='%231d4ed8'/%3E%3C/svg%3E">
+
+<!-- Open Graph / SNS 공유 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PDF 보안 도구">
+<meta property="og:title" content="무료 PDF 합치기·분할·압축 — 서버 전송 없는 올인원 PDF 도구">
+<meta property="og:description" content="계약서·신분증 사본을 서버에 올리지 않고 브라우저 안에서만 PDF를 합치고, 나누고, 압축하고, 이미지로 바꿉니다.">
+<meta property="og:image" content="https://yunhaer.github.io/pdf-tools/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://yunhaer.github.io/pdf-tools/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="무료 PDF 합치기·분할·압축 — 서버 전송 없는 올인원 PDF 도구">
+<meta name="twitter:description" content="PDF 합치기·분할·페이지 정리·압축·이미지↔PDF를 브라우저 안에서만. 문서는 서버로 전송되지 않습니다.">
+<meta name="twitter:image" content="https://yunhaer.github.io/pdf-tools/og-image.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "무료 PDF 보안 도구 (합치기·분할·페이지 정리·압축·이미지↔PDF)",
+      "url": "https://yunhaer.github.io/pdf-tools/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko",
+      "browserRequirements": "JavaScript와 Canvas를 지원하는 최신 브라우저 (Chrome·Edge·Firefox·Safari). 도구 엔진(pdf-lib, pdf.js)을 최초 1회 CDN에서 내려받습니다.",
+      "description": "PDF 합치기, 분할·추출, 페이지 회전·삭제·순서 정리, 이미지→PDF 변환, PDF 용량 압축과 PDF→이미지 추출을 서버 전송 없이 브라우저 안에서만 처리하는 무료 웹 도구. 문서는 기기 밖으로 나가지 않으며, 진행률 표시와 ZIP 일괄 저장을 지원합니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "여러 PDF 드래그 앤 드롭 병합과 파일·페이지 단위 순서 변경(드래그·화살표)",
+        "페이지 썸네일 클릭 선택과 범위 입력(1-3, 5, 7-9)으로 새 PDF 추출",
+        "모든 페이지를 낱장 PDF로 나눠 ZIP 일괄 저장",
+        "페이지 90도 회전·삭제·순서 이동 후 새 PDF 저장",
+        "JPG·PNG·WebP 여러 장을 A4(세로·가로·자동)/원본 크기와 여백을 골라 PDF로 변환",
+        "PDF 페이지를 지정 DPI·JPEG 품질로 재렌더링해 용량 압축",
+        "PDF 각 페이지를 PNG·JPG 고화질 이미지로 추출해 ZIP 저장",
+        "문서 서버 전송 없는 100% 브라우저 로컬 처리와 오프라인 동작",
+        "진행률 바와 작업 취소, 결과 용량 비교 표시"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "내 PDF와 이미지가 서버로 전송되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 문서와 이미지는 브라우저 메모리 안에서만 열리고 처리됩니다. 합치기·분할·정리·압축·이미지 변환 모두 사용자의 기기에서 실행되며, 사이트에는 파일을 받는 서버가 아예 없습니다. 인터넷으로 나가는 요청은 도구 엔진(pdf-lib, pdf.js)을 CDN에서 내려받는 요청뿐이고, 그 요청에도 문서 내용은 담기지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "인터넷을 끊어도 사용할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "엔진 파일을 한 번 내려받아 브라우저 캐시에 저장한 뒤에는 인터넷 연결 없이도 동작합니다. pdf-lib(약 0.5MB)은 합치기·분할·정리·이미지→PDF에, pdf.js(약 2.3MB)는 썸네일 미리보기와 압축·PDF→이미지 변환에 쓰입니다. 처음 사용할 때만 내려받으므로, 오프라인에서 쓰려면 미리 한 번 열어 두세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "합치기·분할·페이지 정리에서 원본 화질이 떨어지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "떨어지지 않습니다. 이 기능들은 각 페이지를 이미지로 다시 그리지 않고 원본 PDF의 페이지 객체를 그대로 복사해 새 문서에 옮깁니다. 그래서 글자 선택·검색·벡터 선·해상도가 그대로 유지되고 회전만 새로 지정합니다. 다만 원본에 들어 있던 제목·작성자 같은 문서 정보(메타데이터)도 함께 보존됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "PDF 용량 압축은 어떤 원리이고, 원본보다 커질 수도 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "압축은 각 페이지를 지정한 DPI 해상도로 다시 렌더링한 뒤 JPEG 이미지로 바꿔 새 PDF에 넣는 방식입니다. 스캔 문서처럼 큰 이미지가 들어간 PDF는 크게 줄어들지만, 글자는 이미지가 되어 선택·검색이 안 됩니다. 원본이 이미 가볍게 최적화된 PDF라면 오히려 커질 수 있으므로, 결과에 용량 변화를 표시하고 커졌을 때는 해상도나 품질을 낮추라고 안내합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "암호가 걸린 PDF도 처리할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "지원하지 않습니다. 비밀번호로 암호화된 PDF는 열거나 복사할 수 없으며, 파일을 올리면 '암호로 보호된 PDF는 처리할 수 없습니다'라는 안내가 나옵니다. PDF 뷰어나 인쇄 기능으로 암호를 먼저 해제한 사본을 만든 뒤 다시 올려 주세요. 암호를 입력받는 기능은 일부러 넣지 않았습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이미지 → PDF로 만들 때 EXIF·위치 정보가 남나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "남지 않습니다. 사진을 캔버스에 다시 그려 JPEG 또는 PNG로 새로 인코딩한 뒤 PDF에 넣기 때문에, 원본 사진에 들어 있던 촬영 기기·촬영 시각·GPS 위치 같은 EXIF 메타데이터가 결과 PDF에서 제거됩니다. 원본 사진 파일은 읽기만 하며 수정되지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "파일 크기나 페이지 수에 제한이 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "서버 제한은 없고, 이용자의 기기 메모리가 실질적인 한도입니다. 파일당 100MB, 합치기 최대 30개, 이미지 최대 60장까지 안내하며, 이 한도를 넘으면 처리 전에 알려 드립니다. 페이지가 아주 많거나(수백 페이지) 고해상도 압축·이미지 변환은 시간이 걸릴 수 있으니 진행률을 보며 기다리거나 취소 버튼으로 멈추세요. 결과 파일은 저장 전에 반드시 열어 페이지 수와 내용을 확인하세요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  *,*::before,*::after{ box-sizing:border-box; }
+  :root{
+    --bg:#f4f6fb;
+    --bg-2:#dbe5fb;
+    --card:#ffffff;
+    --card-2:#f7f9fd;
+    --text:#0d1424;
+    --soft:#34425c;
+    --muted:#65728a;
+    --border:#dbe2ef;
+    --border-2:#b9c5dc;
+    --primary:#1d4ed8;
+    --primary-2:#0e7490;
+    --primary-soft:#e8efff;
+    --ok:#047857;
+    --ok-soft:#e3f7ef;
+    --warn:#b45309;
+    --warn-soft:#fef3e2;
+    --danger:#be123c;
+    --danger-soft:#ffe8ee;
+    --shadow:0 1px 2px rgba(13,20,36,.05), 0 18px 36px -26px rgba(16,40,90,.40);
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#080c16;
+      --bg-2:#0f1a33;
+      --card:#0f1524;
+      --card-2:#141c2f;
+      --text:#e8edf9;
+      --soft:#b9c5dc;
+      --muted:#8090ab;
+      --border:#223049;
+      --border-2:#33466a;
+      --primary:#7ba3ff;
+      --primary-2:#22d3ee;
+      --primary-soft:#14203d;
+      --ok:#34d399;
+      --ok-soft:#0c2b23;
+      --warn:#fbbf24;
+      --warn-soft:#33260c;
+      --danger:#fb7185;
+      --danger-soft:#3a1220;
+      --shadow:0 1px 2px rgba(0,0,0,.45), 0 22px 44px -28px rgba(0,0,0,.85);
+    }
+  }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0; background:var(--bg); color:var(--text); line-height:1.65;
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,"Segoe UI",sans-serif;
+    background-image:radial-gradient(1000px 440px at 8% -10%, var(--bg-2), transparent 70%), radial-gradient(760px 420px at 100% 0%, var(--primary-soft), transparent 65%);
+    background-repeat:no-repeat;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{ color:var(--primary); }
+  button{ font-family:inherit; }
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 16px; }
+  .skip{ position:absolute; left:-9999px; }
+  .skip:focus{ left:8px; top:8px; z-index:50; background:var(--card); padding:8px 12px; border-radius:10px; }
+  .visually-hidden{ position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+  .is-hidden{ display:none !important; }
+
+  /* ── header ── */
+  .site-header{ padding:14px 0; }
+  .header-inner{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .brand{ display:inline-flex; align-items:center; gap:10px; font-weight:900; font-size:1.02rem; color:var(--text); text-decoration:none; letter-spacing:-.02em; }
+  .brand .mark{ display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:10px; background:linear-gradient(135deg, var(--primary), var(--primary-2)); color:#fff; font-size:.95rem; }
+  .header-note{ font-size:.74rem; color:var(--muted); font-weight:700; }
+
+  /* ── hero ── */
+  .hero{ padding:20px 2px 8px; }
+  .eyebrow{ display:inline-block; font-size:.72rem; font-weight:800; color:var(--primary); background:var(--primary-soft); border:1px solid var(--border-2); padding:4px 10px; border-radius:999px; letter-spacing:.01em; }
+  .hero h1{ margin:12px 0 8px; font-size:clamp(1.6rem, 4vw, 2.3rem); line-height:1.25; letter-spacing:-.035em; word-break:keep-all; }
+  .hero h1 .accent{ color:var(--primary); }
+  .lead{ margin:0 0 12px; color:var(--soft); font-size:.95rem; max-width:780px; }
+  .chips{ list-style:none; display:flex; flex-wrap:wrap; gap:6px; margin:0 0 14px; padding:0; }
+  .chips li{ font-size:.74rem; font-weight:700; color:var(--soft); background:var(--card); border:1px solid var(--border); border-radius:999px; padding:4px 10px; }
+  .trust{ display:flex; gap:10px; align-items:flex-start; background:var(--ok-soft); border:1px solid var(--ok); border-radius:14px; padding:12px 14px; margin:0 0 6px; }
+  .trust .ico{ font-size:1.1rem; line-height:1.4; }
+  .trust p{ margin:0; font-weight:800; color:var(--ok); font-size:.94rem; word-break:keep-all; }
+  .trust small{ display:block; margin-top:3px; font-weight:500; color:var(--soft); font-size:.78rem; line-height:1.6; }
+
+  /* ── card ── */
+  .card{ background:var(--card); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px 18px 20px; margin:14px 0; }
+  .card-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; flex-wrap:wrap; }
+  .card-head h2{ margin:0; font-size:1.02rem; letter-spacing:-.02em; display:flex; align-items:center; gap:8px; }
+  .num{ display:inline-flex; align-items:center; justify-content:center; min-width:24px; height:24px; padding:0 6px; border-radius:8px; background:var(--primary); color:#fff; font-size:.74rem; font-weight:900; }
+  .hint{ font-size:.74rem; color:var(--muted); }
+  .guide h2{ font-size:1rem; margin:22px 0 6px; letter-spacing:-.02em; }
+  .guide h2:first-of-type{ margin-top:4px; }
+  .guide p, .guide li{ font-size:.86rem; color:var(--soft); }
+  .guide ul, .guide ol{ padding-left:20px; margin:6px 0; }
+  .guide li{ margin:3px 0; }
+  .guide strong{ color:var(--text); }
+  .guide table{ width:100%; border-collapse:collapse; font-size:.82rem; margin:8px 0; }
+  .guide th, .guide td{ text-align:left; padding:8px 9px; border-bottom:1px solid var(--border); vertical-align:top; }
+  .guide th{ color:var(--muted); font-size:.74rem; }
+  .tbl-wrap{ overflow-x:auto; }
+
+  /* ── engine ── */
+  .tool-top{ display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
+  .engine{ display:inline-flex; align-items:center; gap:8px; font-size:.78rem; font-weight:800; color:var(--soft); background:var(--card-2); border:1px solid var(--border); border-radius:999px; padding:5px 12px 5px 10px; }
+  .engine-dot{ width:9px; height:9px; border-radius:50%; background:var(--muted); flex:none; }
+  .engine.is-ok{ color:var(--ok); border-color:var(--ok); background:var(--ok-soft); }
+  .engine.is-ok .engine-dot{ background:var(--ok); }
+  .engine.is-loading{ color:var(--warn); border-color:var(--warn); background:var(--warn-soft); }
+  .engine.is-loading .engine-dot{ background:var(--warn); animation:pulse 1s ease-in-out infinite; }
+  .engine.is-err{ color:var(--danger); border-color:var(--danger); background:var(--danger-soft); }
+  .engine.is-err .engine-dot{ background:var(--danger); }
+  .engine-note{ font-size:.72rem; color:var(--muted); font-weight:700; }
+  @keyframes pulse{ 0%,100%{ opacity:1; } 50%{ opacity:.3; } }
+
+  /* ── tabs ── */
+  .tabs{ display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; background:var(--card-2); border:1px solid var(--border); border-radius:14px; padding:6px; margin-bottom:12px; }
+  .tab{ appearance:none; border:1px solid transparent; background:transparent; color:var(--soft); font-weight:800; font-size:.82rem; padding:9px 6px; border-radius:10px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:5px; line-height:1.3; transition:background .12s, color .12s, border-color .12s; }
+  .tab:hover{ background:var(--card); }
+  .tab[aria-selected="true"]{ background:var(--card); color:var(--primary); border-color:var(--border-2); box-shadow:0 1px 2px rgba(0,0,0,.05); }
+  .tab:focus-visible, .btn:focus-visible, .dropzone:focus-visible, .icon-btn:focus-visible, .seg-btn:focus-visible, select:focus-visible, input:focus-visible, .page-card:focus-visible{ outline:3px solid var(--primary); outline-offset:2px; }
+  .tab-ico{ font-size:.92rem; }
+  .panel{ animation:fadein .15s ease-out; }
+  @keyframes fadein{ from{ opacity:.4; } to{ opacity:1; } }
+  .panel-lead{ margin:0 0 12px; font-size:.85rem; color:var(--soft); }
+  .panel-lead strong{ color:var(--text); }
+
+  /* ── dropzone ── */
+  .dropzone{ border:2px dashed var(--border-2); border-radius:14px; background:var(--card-2); text-align:center; padding:26px 14px; cursor:pointer; transition:border-color .12s, background .12s; }
+  .dropzone:hover, .dropzone.is-drag{ border-color:var(--primary); background:var(--primary-soft); }
+  .dz-ico{ display:inline-flex; align-items:center; justify-content:center; width:42px; height:42px; border-radius:12px; background:var(--primary-soft); color:var(--primary); font-size:1.25rem; font-weight:900; }
+  .dz-main{ margin:8px 0 2px; font-weight:800; font-size:.92rem; }
+  .dz-sub{ margin:0 0 10px; font-size:.76rem; color:var(--muted); }
+  .dz-actions{ display:flex; justify-content:center; gap:8px; flex-wrap:wrap; }
+
+  /* ── buttons ── */
+  .btn{ appearance:none; border:1px solid var(--border-2); background:var(--card); color:var(--text); font-weight:800; font-size:.82rem; padding:8px 13px; border-radius:10px; cursor:pointer; transition:background .12s, border-color .12s, opacity .12s; }
+  .btn:hover{ background:var(--card-2); border-color:var(--primary); }
+  .btn:disabled{ opacity:.45; cursor:not-allowed; }
+  .btn-primary{ background:linear-gradient(135deg, var(--primary), var(--primary-2)); color:#fff; border-color:transparent; }
+  .btn-primary:hover{ filter:brightness(1.06); background:linear-gradient(135deg, var(--primary), var(--primary-2)); border-color:transparent; }
+  .btn-sm{ padding:5px 9px; font-size:.74rem; border-radius:8px; }
+  .btn-lg{ padding:12px 20px; font-size:.92rem; border-radius:12px; }
+  .btn-danger{ color:var(--danger); border-color:var(--danger); background:var(--danger-soft); }
+  .icon-btn{ appearance:none; border:1px solid var(--border); background:var(--card); color:var(--soft); font-weight:800; font-size:.76rem; padding:3px 7px; border-radius:7px; cursor:pointer; line-height:1.4; }
+  .icon-btn:hover{ border-color:var(--primary); color:var(--primary); }
+  .icon-btn[disabled]{ opacity:.35; cursor:not-allowed; }
+  .icon-btn.is-danger:hover{ border-color:var(--danger); color:var(--danger); }
+  .seg{ display:inline-flex; background:var(--card-2); border:1px solid var(--border); border-radius:10px; padding:3px; gap:2px; flex-wrap:wrap; }
+  .seg-btn{ appearance:none; border:1px solid transparent; background:transparent; color:var(--soft); font-weight:800; font-size:.8rem; padding:6px 12px; border-radius:8px; cursor:pointer; }
+  .seg-btn.is-on{ background:var(--card); color:var(--primary); border-color:var(--border-2); }
+  select, input[type="text"]{ font-family:inherit; font-size:.84rem; color:var(--text); background:var(--card); border:1px solid var(--border-2); border-radius:9px; padding:7px 10px; }
+  input[type="range"]{ accent-color:var(--primary); width:100%; max-width:320px; }
+  .actions{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:14px; }
+  .actions .spacer{ flex:1 1 auto; }
+
+  /* ── notice ── */
+  .notice{ display:none; margin:10px 0 0; padding:10px 12px; border-radius:11px; font-size:.82rem; font-weight:700; border:1px solid var(--border); background:var(--card-2); color:var(--soft); }
+  .notice.is-on{ display:block; }
+  .notice.is-ok{ background:var(--ok-soft); border-color:var(--ok); color:var(--ok); }
+  .notice.is-warn{ background:var(--warn-soft); border-color:var(--warn); color:var(--warn); }
+  .notice.is-err{ background:var(--danger-soft); border-color:var(--danger); color:var(--danger); }
+
+  /* ── file info ── */
+  .file-info{ display:flex; align-items:center; gap:10px; background:var(--card-2); border:1px solid var(--border); border-radius:12px; padding:10px 12px; margin-top:10px; }
+  .fi-badge{ flex:none; display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:10px; background:var(--primary-soft); color:var(--primary); font-weight:900; font-size:.72rem; }
+  .fi-main{ min-width:0; flex:1; }
+  .fi-name{ font-weight:800; font-size:.86rem; overflow-wrap:anywhere; }
+  .fi-meta{ font-size:.74rem; color:var(--muted); }
+
+  /* ── rows / lists ── */
+  .list-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin:16px 0 6px; flex-wrap:wrap; }
+  .list-head h3{ margin:0; font-size:.86rem; letter-spacing:-.01em; display:flex; align-items:center; gap:6px; }
+  .count-chip{ font-size:.72rem; font-weight:800; color:var(--primary); background:var(--primary-soft); border:1px solid var(--border-2); border-radius:999px; padding:2px 9px; }
+  .empty-note{ font-size:.78rem; color:var(--muted); border:1px dashed var(--border-2); border-radius:11px; padding:12px; text-align:center; margin:0; }
+  .list{ display:flex; flex-direction:column; gap:6px; }
+  .file-row, .page-row, .img-card{ display:flex; align-items:center; gap:8px; background:var(--card-2); border:1px solid var(--border); border-radius:11px; padding:8px 10px; }
+  .file-row.is-dragging, .page-row.is-dragging, .img-card.is-dragging{ opacity:.45; }
+  .file-row.is-over, .page-row.is-over, .img-card.is-over{ border-color:var(--primary); box-shadow:0 0 0 2px var(--primary-soft); }
+  .drag-handle{ cursor:grab; color:var(--muted); font-size:.9rem; letter-spacing:-2px; user-select:none; padding:0 2px; flex:none; }
+  .file-meta{ min-width:0; flex:1; }
+  .file-meta strong{ display:block; font-size:.84rem; overflow-wrap:anywhere; }
+  .file-meta span{ font-size:.72rem; color:var(--muted); }
+  .row-acts{ display:flex; gap:4px; flex:none; }
+  .page-num-chip{ flex:none; display:inline-flex; align-items:center; justify-content:center; min-width:24px; height:24px; border-radius:7px; background:var(--primary-soft); color:var(--primary); font-size:.72rem; font-weight:900; padding:0 5px; }
+  .page-file{ font-size:.8rem; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .page-orig{ font-size:.72rem; color:var(--muted); margin-left:auto; flex:none; white-space:nowrap; }
+
+  /* ── page grid ── */
+  .toolbar{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:10px 0; }
+  .toolbar .sep{ width:1px; height:22px; background:var(--border); margin:0 2px; }
+  .range-box{ display:inline-flex; gap:4px; align-items:center; }
+  .range-box input{ width:170px; max-width:100%; }
+  .hint-line{ font-size:.76rem; color:var(--muted); margin:4px 0 0; }
+  .page-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(118px, 1fr)); gap:10px; margin-top:8px; }
+  .page-card{ position:relative; background:var(--card-2); border:1px solid var(--border); border-radius:12px; padding:7px 7px 8px; cursor:pointer; transition:border-color .12s, box-shadow .12s; min-width:0; }
+  .page-card:hover{ border-color:var(--border-2); }
+  .page-card.selected{ border-color:var(--primary); background:var(--primary-soft); box-shadow:0 0 0 2px var(--primary-soft); }
+  .page-card .check{ position:absolute; top:6px; right:6px; z-index:2; width:22px; height:22px; border-radius:50%; border:2px solid var(--border-2); background:var(--card); display:flex; align-items:center; justify-content:center; font-size:.74rem; font-weight:900; color:transparent; }
+  .page-card.selected .check{ background:var(--primary); border-color:var(--primary); color:#fff; }
+  .thumb{ position:relative; width:100%; aspect-ratio:3 / 4; background:var(--card); border:1px solid var(--border); border-radius:8px; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+  .thumb img{ max-width:100%; max-height:100%; width:100%; height:100%; object-fit:contain; display:block; transition:transform .15s; }
+  .thumb .ph{ font-size:.68rem; color:var(--muted); text-align:center; padding:4px; }
+  .page-cap{ display:flex; align-items:center; justify-content:space-between; gap:4px; margin-top:6px; }
+  .page-cap .cap-label{ font-size:.74rem; font-weight:800; color:var(--soft); }
+  .rot-badge{ position:absolute; left:6px; top:6px; z-index:2; font-size:.66rem; font-weight:900; background:var(--warn-soft); color:var(--warn); border:1px solid var(--warn); border-radius:999px; padding:1px 6px; }
+  .org-acts{ display:flex; flex-wrap:wrap; gap:4px; margin-top:6px; }
+  .org-acts .icon-btn{ flex:1 1 auto; text-align:center; }
+  .page-card.is-deleted-src{ display:none; }
+
+  /* ── image cards ── */
+  .img-card .thumb{ width:54px; height:54px; aspect-ratio:auto; flex:none; }
+  .img-meta{ min-width:0; flex:1; }
+  .img-meta strong{ display:block; font-size:.83rem; overflow-wrap:anywhere; }
+  .img-meta span{ font-size:.72rem; color:var(--muted); }
+
+  /* ── settings rows ── */
+  .row{ display:grid; grid-template-columns:120px 1fr; gap:10px; align-items:start; padding:10px 0; border-top:1px solid var(--border); }
+  .row:first-of-type{ border-top:0; }
+  .row-label{ font-size:.8rem; font-weight:800; color:var(--soft); padding-top:6px; }
+  .row-body{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+  .inline-val{ font-size:.8rem; font-weight:800; color:var(--primary); min-width:42px; }
+  .warn-note{ font-size:.78rem; color:var(--soft); background:var(--card-2); border:1px solid var(--border); border-left:4px solid var(--warn); border-radius:9px; padding:9px 11px; margin:8px 0 0; }
+  .info-note{ font-size:.78rem; color:var(--soft); background:var(--card-2); border:1px solid var(--border); border-left:4px solid var(--primary); border-radius:9px; padding:9px 11px; margin:8px 0 0; }
+
+  /* ── progress ── */
+  .progress{ margin-top:14px; background:var(--card-2); border:1px solid var(--border); border-radius:12px; padding:12px 14px; }
+  .prog-top{ display:flex; justify-content:space-between; gap:10px; font-size:.8rem; font-weight:800; color:var(--soft); margin-bottom:6px; }
+  .prog-track{ height:10px; border-radius:999px; background:var(--border); overflow:hidden; }
+  .prog-fill{ height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg, var(--primary), var(--primary-2)); transition:width .12s linear; }
+  .prog-actions{ display:flex; justify-content:flex-end; margin-top:8px; }
+
+  /* ── result ── */
+  .result-card{ border-color:var(--ok); }
+  .result-card .num{ background:var(--ok); }
+  .res-main{ margin:0 0 2px; font-weight:800; font-size:.95rem; }
+  .res-sub{ margin:0; font-size:.82rem; color:var(--soft); }
+  .pills{ display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; }
+  .pill{ display:inline-flex; align-items:center; gap:4px; font-size:.74rem; font-weight:800; padding:4px 10px; border-radius:999px; background:var(--card-2); border:1px solid var(--border); color:var(--soft); }
+  .pill.ok{ background:var(--ok-soft); border-color:var(--ok); color:var(--ok); }
+  .pill.warn{ background:var(--warn-soft); border-color:var(--warn); color:var(--warn); }
+  .pill.primary{ background:var(--primary-soft); border-color:var(--border-2); color:var(--primary); }
+  .res-warn{ margin:10px 0 0; font-size:.8rem; font-weight:700; color:var(--warn); background:var(--warn-soft); border:1px solid var(--warn); border-radius:9px; padding:8px 11px; }
+  .res-actions{ display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:12px; }
+  .dl-name{ font-size:.76rem; color:var(--muted); font-weight:700; overflow-wrap:anywhere; }
+
+  /* ── FAQ ── */
+  details.faq{ border:1px solid var(--border); border-radius:12px; padding:0; margin:8px 0; background:var(--card-2); }
+  details.faq summary{ cursor:pointer; padding:11px 13px; font-size:.85rem; font-weight:800; list-style:none; display:flex; justify-content:space-between; gap:10px; }
+  details.faq summary::-webkit-details-marker{ display:none; }
+  details.faq summary::after{ content:"+"; color:var(--primary); font-weight:900; flex:none; }
+  details.faq[open] summary::after{ content:"−"; }
+  details.faq p{ margin:0; padding:0 13px 13px; font-size:.83rem; color:var(--soft); }
+
+  /* ── ad / footer ── */
+  .ad-slot{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; min-height:96px; margin:16px 0; border:1px dashed var(--border-2); border-radius:14px; background:var(--card-2); color:var(--muted); text-align:center; }
+  .ad-slot span{ font-size:.74rem; font-weight:800; opacity:.8; }
+  .ad-slot small{ font-size:.68rem; opacity:.65; }
+  .ad-slot[data-ad="mid"]{ min-height:250px; }
+  .site-footer{ margin:26px 0 0; border-top:1px solid var(--border); padding:18px 0 40px; }
+  .disclaimer{ font-size:.76rem; color:var(--muted); line-height:1.7; margin:0 0 10px; }
+  .disclaimer strong{ color:var(--soft); }
+  .meta{ display:flex; flex-wrap:wrap; gap:6px 14px; font-size:.72rem; color:var(--muted); }
+  .meta a{ color:var(--primary); }
+
+  /* ── toast ── */
+  #toast{ position:fixed; left:50%; bottom:22px; transform:translate(-50%, 20px); opacity:0; pointer-events:none; background:#101a2e; color:#fff; font-size:.8rem; font-weight:800; padding:10px 16px; border-radius:11px; box-shadow:0 12px 30px -12px rgba(0,0,0,.6); transition:opacity .18s, transform .18s; z-index:60; max-width:calc(100vw - 32px); text-align:center; }
+  #toast.show{ opacity:1; transform:translate(-50%, 0); }
+
+  @media (max-width:760px){
+    .tabs{ grid-template-columns:repeat(2, 1fr); }
+    .tab:last-child{ grid-column:1 / -1; }
+    .row{ grid-template-columns:1fr; gap:4px; padding:9px 0; }
+    .row-label{ padding-top:0; }
+    .header-note{ display:none; }
+    .page-grid{ grid-template-columns:repeat(auto-fill, minmax(104px, 1fr)); gap:8px; }
+  }
+  @media (max-width:560px){
+    .card{ padding:14px 12px 16px; }
+    .dropzone{ padding:20px 12px; }
+    .btn-lg{ flex:1 1 100%; justify-content:center; }
+    .range-box{ width:100%; }
+    .range-box input{ flex:1; width:auto; }
+    .file-row, .page-row{ flex-wrap:wrap; }
+    .page-orig{ margin-left:0; }
+  }
+  @media print{ .site-header,.ad-slot,.btn,.seg,.tabs,.dropzone,.tool-top,#progress,.icon-btn{ display:none !important; } body{ background:#fff; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#tool">PDF 도구로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true">▤</span>PDF 보안 도구</a>
+    <span class="header-note">무료 · 회원가입 없음 · 문서 서버 전송 없음</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">무료 · 설치 없음 · 100% 브라우저 처리</span>
+    <h1>PDF 합치기·분할·압축, <span class="accent">서버에 올리지 말고</span> 브라우저에서</h1>
+    <p class="lead">계약서, 신분증 사본, 이력서, 세금 서류를 외부 서버에 업로드하지 마세요. 합치기·분할·페이지 정리·용량 압축·이미지↔PDF 변환을 모두 내 기기 안에서만 처리하는 올인원 PDF 도구입니다.</p>
+    <ul class="chips">
+      <li>합치기 · 분할 · 페이지 정리</li>
+      <li>이미지 → PDF (A4/원본)</li>
+      <li>용량 압축 · PDF → 이미지</li>
+      <li>진행률 표시 · 작업 취소</li>
+      <li>ZIP 일괄 저장</li>
+    </ul>
+    <div class="trust">
+      <span class="ico" aria-hidden="true">🔒</span>
+      <p>내 문서가 서버로 전송되지 않습니다 (오프라인 처리 가능)
+        <small>PDF와 이미지는 브라우저 메모리 안에서만 열리고 처리됩니다. 처음 한 번만 도구 엔진(pdf-lib 약 0.5MB, pdf.js 약 2.3MB)을 CDN에서 내려받아 캐시하며, 그 뒤에는 인터넷을 끊어도 동작합니다. 문서 내용은 어떤 요청에도 담기지 않습니다.</small>
+      </p>
+    </div>
+  </section>
+
+  <div class="ad-slot" data-ad="top"><span>애드센스 배치 자리 1</span><small>광고 영역 — 상단 배너</small></div>
+
+  <section class="card" id="tool">
+    <div class="tool-top">
+      <div class="engine" id="engine-status" role="status" aria-live="polite">
+        <span class="engine-dot" aria-hidden="true"></span>
+        <span id="engine-text">엔진 대기 중 · 문서는 기기 안에서만 처리됩니다</span>
+      </div>
+      <span class="engine-note">엔진 최초 1회 CDN 다운로드 · 문서 업로드 0회</span>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="PDF 도구 선택">
+      <button type="button" class="tab" role="tab" id="tab-merge" data-tab="merge" aria-selected="true" aria-controls="panel-merge"><span class="tab-ico" aria-hidden="true">⇄</span>PDF 합치기</button>
+      <button type="button" class="tab" role="tab" id="tab-split" data-tab="split" aria-selected="false" aria-controls="panel-split" tabindex="-1"><span class="tab-ico" aria-hidden="true">✂</span>분할·추출</button>
+      <button type="button" class="tab" role="tab" id="tab-organize" data-tab="organize" aria-selected="false" aria-controls="panel-organize" tabindex="-1"><span class="tab-ico" aria-hidden="true">↻</span>페이지 정리</button>
+      <button type="button" class="tab" role="tab" id="tab-img2pdf" data-tab="img2pdf" aria-selected="false" aria-controls="panel-img2pdf" tabindex="-1"><span class="tab-ico" aria-hidden="true">🖼</span>이미지 → PDF</button>
+      <button type="button" class="tab" role="tab" id="tab-compress" data-tab="compress" aria-selected="false" aria-controls="panel-compress" tabindex="-1"><span class="tab-ico" aria-hidden="true">⇩</span>압축 · PDF → 이미지</button>
+    </div>
+
+    <div id="notice" class="notice" role="status" aria-live="polite"></div>
+
+    <!-- ───────── 1. 합치기 ───────── -->
+    <section class="panel" id="panel-merge" role="tabpanel" aria-labelledby="tab-merge">
+      <p class="panel-lead">PDF 여러 개를 한 번에 올려 <strong>파일 순서와 페이지 순서</strong>를 바꾼 뒤 하나의 PDF로 합칩니다. 페이지를 이미지로 다시 그리지 않고 원본 그대로 복사하므로 글자 선택과 화질이 유지됩니다.</p>
+      <div id="merge-drop" class="dropzone" tabindex="0" role="button" aria-label="합칠 PDF 파일을 끌어다 놓거나 파일 선택 버튼을 누르세요">
+        <span class="dz-ico" aria-hidden="true">⇅</span>
+        <p class="dz-main">합칠 PDF를 여기로 끌어다 놓거나 아래 버튼으로 선택하세요</p>
+        <p class="dz-sub">여러 파일 동시 선택 가능 · 파일당 최대 100MB · 최대 30개 · 파일은 브라우저 안에서만 열립니다</p>
+        <div class="dz-actions"><button type="button" class="btn btn-primary" id="btn-merge-pick">PDF 파일 선택</button></div>
+      </div>
+      <input type="file" id="merge-input" class="visually-hidden" accept="application/pdf,.pdf" multiple aria-label="합칠 PDF 파일 선택">
+
+      <div class="list-head">
+        <h3>1) 파일 순서 <span class="count-chip" id="merge-summary">0개 파일 · 0페이지</span></h3>
+        <button type="button" class="btn btn-sm" id="btn-merge-clear" disabled>전체 비우기</button>
+      </div>
+      <div id="merge-files" class="list"></div>
+      <p id="merge-files-empty" class="empty-note">아직 올린 PDF가 없습니다. 파일을 올리면 여기에 순서가 표시됩니다.</p>
+
+      <div class="list-head">
+        <h3>2) 페이지 순서 <span class="hint">드래그하거나 ▲ ▼ 로 순서를 바꾸세요</span></h3>
+      </div>
+      <div id="merge-pages" class="list"></div>
+      <p id="merge-pages-empty" class="empty-note">페이지를 올리면 병합될 순서대로 나열됩니다. 페이지 단위로도 순서를 바꿀 수 있습니다.</p>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary btn-lg" id="btn-merge" disabled>PDF 1개로 병합</button>
+        <span class="hint" id="merge-hint">원본 페이지 그대로 복사 · 재압축 없음</span>
+      </div>
+    </section>
+
+    <!-- ───────── 2. 분할·추출 ───────── -->
+    <section class="panel is-hidden" id="panel-split" role="tabpanel" aria-labelledby="tab-split">
+      <p class="panel-lead">PDF 한 개를 올려 <strong>페이지 썸네일을 보며 원하는 페이지만 클릭</strong>하거나 <strong>범위(예: 1-3, 5, 7-9)</strong>를 입력해 새 PDF로 뽑습니다. 모든 페이지를 낱장 PDF로 나눠 ZIP으로 저장할 수도 있습니다.</p>
+      <div id="split-drop" class="dropzone" tabindex="0" role="button" aria-label="나눌 PDF 파일을 끌어다 놓거나 파일 선택 버튼을 누르세요">
+        <span class="dz-ico" aria-hidden="true">✂</span>
+        <p class="dz-main">나눌 PDF를 여기로 끌어다 놓거나 아래 버튼으로 선택하세요</p>
+        <p class="dz-sub">PDF 1개 · 최대 100MB · 페이지 미리보기는 기기 안에서만 그려집니다</p>
+        <div class="dz-actions"><button type="button" class="btn btn-primary" id="btn-split-pick">PDF 파일 선택</button></div>
+      </div>
+      <input type="file" id="split-input" class="visually-hidden" accept="application/pdf,.pdf" aria-label="나눌 PDF 파일 선택">
+
+      <div id="split-info" class="file-info is-hidden">
+        <span class="fi-badge" aria-hidden="true">PDF</span>
+        <div class="fi-main"><div class="fi-name" id="split-info-name"></div><div class="fi-meta" id="split-info-meta"></div></div>
+        <button type="button" class="btn btn-sm" id="btn-split-change">다른 PDF</button>
+      </div>
+
+      <div id="split-toolbar" class="toolbar is-hidden">
+        <button type="button" class="btn btn-sm" id="btn-split-all">전체 선택</button>
+        <button type="button" class="btn btn-sm" id="btn-split-none">선택 해제</button>
+        <button type="button" class="btn btn-sm" id="btn-split-invert">선택 반전</button>
+        <span class="sep" aria-hidden="true"></span>
+        <span class="range-box">
+          <input type="text" id="split-range" inputmode="numeric" placeholder="예: 1-3, 5, 7-9" aria-label="선택할 페이지 범위">
+          <button type="button" class="btn btn-sm" id="btn-split-range">범위로 선택</button>
+        </span>
+        <span class="count-chip" id="split-count">0페이지 선택됨</span>
+      </div>
+      <p id="split-thumb-note" class="hint-line"></p>
+      <div id="split-grid" class="page-grid" aria-live="polite"></div>
+
+      <div id="split-actions" class="actions is-hidden">
+        <button type="button" class="btn btn-primary btn-lg" id="btn-split-extract" disabled>선택 페이지 새 PDF로 저장</button>
+        <button type="button" class="btn btn-lg" id="btn-split-individual">전체 낱장 PDF (ZIP) 저장</button>
+      </div>
+    </section>
+
+    <!-- ───────── 3. 페이지 정리 ───────── -->
+    <section class="panel is-hidden" id="panel-organize" role="tabpanel" aria-labelledby="tab-organize">
+      <p class="panel-lead">페이지를 <strong>90°씩 회전</strong>하고, 필요 없는 페이지는 <strong>삭제</strong>하며, <strong>순서를 바꿔</strong> 새 PDF로 저장합니다. 회전·삭제·이동은 원본 파일을 건드리지 않고 새 문서에만 적용됩니다.</p>
+      <div id="org-drop" class="dropzone" tabindex="0" role="button" aria-label="정리할 PDF 파일을 끌어다 놓거나 파일 선택 버튼을 누르세요">
+        <span class="dz-ico" aria-hidden="true">↻</span>
+        <p class="dz-main">정리할 PDF를 여기로 끌어다 놓거나 아래 버튼으로 선택하세요</p>
+        <p class="dz-sub">PDF 1개 · 최대 100MB · 썸네일을 보며 페이지를 고칠 수 있습니다</p>
+        <div class="dz-actions"><button type="button" class="btn btn-primary" id="btn-org-pick">PDF 파일 선택</button></div>
+      </div>
+      <input type="file" id="org-input" class="visually-hidden" accept="application/pdf,.pdf" aria-label="정리할 PDF 파일 선택">
+
+      <div id="org-info" class="file-info is-hidden">
+        <span class="fi-badge" aria-hidden="true">PDF</span>
+        <div class="fi-main"><div class="fi-name" id="org-info-name"></div><div class="fi-meta" id="org-info-meta"></div></div>
+        <button type="button" class="btn btn-sm" id="btn-org-change">다른 PDF</button>
+      </div>
+
+      <div id="org-toolbar" class="toolbar is-hidden">
+        <button type="button" class="btn btn-sm" id="btn-org-rotate-all">전체 90° 회전</button>
+        <button type="button" class="btn btn-sm" id="btn-org-reset">처음 상태로 되돌리기</button>
+        <span class="count-chip" id="org-count">0페이지</span>
+      </div>
+      <p id="org-thumb-note" class="hint-line"></p>
+      <div id="org-grid" class="page-grid" aria-live="polite"></div>
+
+      <div id="org-actions" class="actions is-hidden">
+        <button type="button" class="btn btn-primary btn-lg" id="btn-org-save">정리한 PDF 저장</button>
+        <span class="hint">삭제한 페이지는 결과에 들어가지 않습니다</span>
+      </div>
+    </section>
+
+    <!-- ───────── 4. 이미지 → PDF ───────── -->
+    <section class="panel is-hidden" id="panel-img2pdf" role="tabpanel" aria-labelledby="tab-img2pdf">
+      <p class="panel-lead">JPG · PNG · WebP 사진 여러 장을 A4 또는 원본 크기, 여백을 골라 하나의 PDF로 묶습니다. 사진은 캔버스로 다시 그려 넣기 때문에 <strong>EXIF·GPS 위치 정보가 제거</strong>됩니다.</p>
+      <div id="img-drop" class="dropzone" tabindex="0" role="button" aria-label="PDF로 만들 이미지를 끌어다 놓거나 파일 선택 버튼을 누르세요">
+        <span class="dz-ico" aria-hidden="true">🖼</span>
+        <p class="dz-main">이미지를 여기로 끌어다 놓거나 아래 버튼으로 선택하세요</p>
+        <p class="dz-sub">JPG · PNG · WebP · 여러 장 동시 선택 · 최대 60장 · 파일당 100MB</p>
+        <div class="dz-actions"><button type="button" class="btn btn-primary" id="btn-img-pick">이미지 선택</button></div>
+      </div>
+      <input type="file" id="img-input" class="visually-hidden" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple aria-label="PDF로 만들 이미지 파일 선택">
+
+      <div class="row">
+        <div class="row-label"><label for="img-size">용지 크기</label></div>
+        <div class="row-body">
+          <select id="img-size">
+            <option value="a4" selected>A4 세로 (210×297mm)</option>
+            <option value="a4l">A4 가로 (297×210mm)</option>
+            <option value="a4auto">A4 자동 (이미지 방향에 맞춤)</option>
+            <option value="original">원본 크기 (이미지 픽셀 그대로)</option>
+          </select>
+          <span class="hint">원본 크기는 96dpi 기준(1px = 0.75pt)으로 환산합니다</span>
+        </div>
+      </div>
+      <div class="row">
+        <div class="row-label"><label for="img-margin">여백</label></div>
+        <div class="row-body">
+          <select id="img-margin">
+            <option value="0">없음 (0mm)</option>
+            <option value="10">좁게 (10mm)</option>
+            <option value="15" selected>보통 (15mm)</option>
+            <option value="25">넓게 (25mm)</option>
+          </select>
+          <span class="hint">이미지는 여백 안에 비율을 유지한 채 가운데 정렬됩니다</span>
+        </div>
+      </div>
+
+      <div class="list-head">
+        <h3>이미지 순서 <span class="count-chip" id="img-summary">0장</span></h3>
+        <button type="button" class="btn btn-sm" id="btn-img-clear" disabled>전체 비우기</button>
+      </div>
+      <div id="img-list" class="list"></div>
+      <p id="img-list-empty" class="empty-note">이미지를 올리면 여기에 순서대로 표시됩니다. 드래그하거나 ▲ ▼ 로 순서를 바꾸세요.</p>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary btn-lg" id="btn-img-run" disabled>이미지 PDF로 만들기</button>
+        <span class="hint">1장 = 1페이지 · 결과 PDF는 브라우저에서 바로 다운로드</span>
+      </div>
+    </section>
+
+    <!-- ───────── 5. 압축 · PDF → 이미지 ───────── -->
+    <section class="panel is-hidden" id="panel-compress" role="tabpanel" aria-labelledby="tab-compress">
+      <p class="panel-lead">PDF 페이지를 지정한 해상도로 다시 그려 <strong>용량을 줄이거나</strong>, 각 페이지를 <strong>PNG · JPG 이미지로 추출해 ZIP</strong>으로 저장합니다. 스캔 문서 압축과 문서 캡처에 좋습니다.</p>
+      <div id="cmp-drop" class="dropzone" tabindex="0" role="button" aria-label="압축하거나 이미지로 바꿀 PDF 파일을 끌어다 놓거나 파일 선택 버튼을 누르세요">
+        <span class="dz-ico" aria-hidden="true">⇩</span>
+        <p class="dz-main">PDF를 여기로 끌어다 놓거나 아래 버튼으로 선택하세요</p>
+        <p class="dz-sub">PDF 1개 · 최대 100MB · 처리 중 취소 버튼으로 멈출 수 있습니다</p>
+        <div class="dz-actions"><button type="button" class="btn btn-primary" id="btn-cmp-pick">PDF 파일 선택</button></div>
+      </div>
+      <input type="file" id="cmp-input" class="visually-hidden" accept="application/pdf,.pdf" aria-label="압축하거나 이미지로 바꿀 PDF 파일 선택">
+
+      <div id="cmp-info" class="file-info is-hidden">
+        <span class="fi-badge" aria-hidden="true">PDF</span>
+        <div class="fi-main"><div class="fi-name" id="cmp-info-name"></div><div class="fi-meta" id="cmp-info-meta"></div></div>
+        <button type="button" class="btn btn-sm" id="btn-cmp-change">다른 PDF</button>
+      </div>
+
+      <div class="row">
+        <div class="row-label">작업 종류</div>
+        <div class="row-body">
+          <div class="seg" role="group" aria-label="작업 종류 선택">
+            <button type="button" class="seg-btn is-on" data-kind="compress" aria-pressed="true">PDF 용량 압축</button>
+            <button type="button" class="seg-btn" data-kind="toimg" aria-pressed="false">PDF → 이미지 추출</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="opt-compress">
+        <div class="row">
+          <div class="row-label"><label for="cmp-dpi">해상도</label></div>
+          <div class="row-body">
+            <select id="cmp-dpi">
+              <option value="72">화면용 · 72dpi</option>
+              <option value="110" selected>표준 · 110dpi (권장)</option>
+              <option value="150">고화질 · 150dpi</option>
+              <option value="200">인쇄용 · 200dpi</option>
+            </select>
+            <span class="hint">페이지를 이 해상도로 다시 그립니다 (A4 110dpi ≈ 910×1286px)</span>
+          </div>
+        </div>
+        <div class="row">
+          <div class="row-label"><label for="cmp-quality">JPEG 품질</label></div>
+          <div class="row-body">
+            <input type="range" id="cmp-quality" min="30" max="95" step="5" value="70" aria-label="JPEG 품질">
+            <span class="inline-val" id="cmp-quality-val">70%</span>
+          </div>
+        </div>
+        <p class="warn-note">⚠ 압축은 각 페이지를 JPEG 이미지로 다시 그려 넣는 방식이라 <strong>글자 선택·검색이 안 되는 이미지 PDF</strong>가 됩니다. 스캔 문서처럼 큰 이미지가 들어간 PDF에 효과적이며, 원본이 이미 가벼우면 오히려 커질 수 있습니다(결과에 용량 변화를 표시합니다).</p>
+      </div>
+
+      <div id="opt-toimg" class="is-hidden">
+        <div class="row">
+          <div class="row-label"><label for="img-dpi">해상도</label></div>
+          <div class="row-body">
+            <select id="img-dpi">
+              <option value="72">화면 보기 · 72dpi (1×)</option>
+              <option value="150" selected>선명하게 · 150dpi (2×)</option>
+              <option value="200">고화질 · 200dpi</option>
+              <option value="300">인쇄용 · 300dpi</option>
+            </select>
+            <span class="hint">A4 150dpi ≈ 1240×1754px · 결과는 ZIP 1개로 저장</span>
+          </div>
+        </div>
+        <div class="row">
+          <div class="row-label">이미지 형식</div>
+          <div class="row-body">
+            <div class="seg" role="group" aria-label="이미지 형식 선택">
+              <button type="button" class="seg-btn is-on" data-imgfmt="jpg" aria-pressed="true">JPG (작음)</button>
+              <button type="button" class="seg-btn" data-imgfmt="png" aria-pressed="false">PNG (무손실)</button>
+            </div>
+            <span class="hint">JPG는 품질 92%, PNG는 무손실</span>
+          </div>
+        </div>
+        <p class="info-note">ℹ 각 페이지를 이미지로 다시 그립니다. 글자 추출(OCR)은 하지 않으며, 결과는 페이지별 <code>파일명_p01.jpg</code> 형태의 이미지 파일입니다.</p>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary btn-lg" id="btn-cmp-run" disabled>PDF 압축 실행</button>
+        <span class="hint" id="cmp-hint">페이지별 진행률이 표시되며 언제든 취소할 수 있습니다</span>
+      </div>
+    </section>
+
+    <!-- ───────── 진행률 ───────── -->
+    <div id="progress" class="progress is-hidden" aria-live="polite">
+      <div class="prog-top"><span id="prog-label">처리 중…</span><span id="prog-pct">0%</span></div>
+      <div class="prog-track" id="prog-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="prog-fill" id="prog-fill"></div></div>
+      <div class="prog-actions"><button type="button" class="btn btn-sm" id="btn-cancel">취소</button></div>
+    </div>
+  </section>
+
+  <!-- ───────── 결과 ───────── -->
+  <section class="card result-card is-hidden" id="result-card" aria-live="polite">
+    <div class="card-head">
+      <h2 id="res-title"><span class="num">✓</span>결과</h2>
+    </div>
+    <p class="res-main" id="res-main"></p>
+    <p class="res-sub" id="res-sub"></p>
+    <div class="pills" id="res-pills"></div>
+    <p class="res-warn is-hidden" id="res-warn"></p>
+    <div class="res-actions">
+      <button type="button" class="btn btn-primary btn-lg" id="btn-download">⬇ 결과 다운로드</button>
+      <span class="dl-name" id="dl-name"></span>
+    </div>
+  </section>
+
+  <div class="ad-slot" data-ad="mid"><span>애드센스 배치 자리 2</span><small>광고 영역 — 본문 중간</small></div>
+
+  <section class="card guide" id="guide-card">
+    <div class="card-head"><h2>PDF 보안 도구 사용 안내</h2></div>
+
+    <h2>무엇을 할 수 있나요?</h2>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>기능</th><th>하는 일</th><th>원본 화질</th></tr>
+        <tr><td><strong>PDF 합치기</strong></td><td>여러 PDF를 올려 파일 순서·페이지 순서를 바꾼 뒤 하나로 병합</td><td>그대로 유지 (페이지 복사)</td></tr>
+        <tr><td><strong>분할·추출</strong></td><td>썸네일 클릭 또는 범위(<code>1-3, 5, 7-9</code>)로 선택 페이지 추출, 전체 낱장 PDF ZIP 저장</td><td>그대로 유지 (페이지 복사)</td></tr>
+        <tr><td><strong>페이지 정리</strong></td><td>페이지 90° 회전 · 삭제 · 순서 이동 후 새 PDF 저장</td><td>그대로 유지 (회전만 변경)</td></tr>
+        <tr><td><strong>이미지 → PDF</strong></td><td>JPG·PNG·WebP 여러 장을 A4(세로·가로·자동) 또는 원본 크기, 여백 지정 후 1개 PDF로 변환</td><td>캔버스 재인코딩 · EXIF 제거</td></tr>
+        <tr><td><strong>압축 · PDF → 이미지</strong></td><td>페이지를 지정 DPI·JPEG 품질로 재렌더링해 용량 압축, 또는 PNG·JPG 이미지(ZIP)로 추출</td><td>설정 해상도로 재렌더링</td></tr>
+      </table>
+    </div>
+
+    <h2>왜 서버에 올리지 않아도 되나요?</h2>
+    <p>PDF를 합치고 나누고 그리는 일은 사실 무거운 서버 작업이 아닙니다. <strong>pdf-lib</strong>는 PDF 문서를 조립·분할·병합하는 자바스크립트 라이브러리이고, <strong>pdf.js</strong>는 브라우저에서 PDF 페이지를 캔버스에 그리는 렌더링 엔진입니다. 이 도구는 두 엔진을 사용자의 브라우저 안에서 실행합니다. 파일을 받아 저장할 서버가 아예 없고, 코드에도 문서 바이트를 전송하는 부분이 없습니다.</p>
+    <p>인터넷으로 나가는 요청은 엔진 파일을 CDN(jsDelivr, 예비 unpkg)에서 내려받는 <strong>GET 요청뿐</strong>입니다. 파일 이름이나 문서 내용은 어느 요청에도 담기지 않습니다. 엔진은 처음 한 번만 내려받아 브라우저 캐시에 저장되므로, 한 번 사용한 뒤에는 인터넷을 끊어도 모든 기능이 동작합니다.</p>
+
+    <h2>기능별 처리 방식과 주의할 점</h2>
+    <ul>
+      <li><strong>합치기 · 분할 · 페이지 정리</strong> — 각 페이지를 이미지로 다시 그리지 않고 PDF 안의 페이지 객체를 그대로 복사합니다. 글자 선택·검색·벡터 선·해상도가 그대로 유지되고, 회전만 새로 지정합니다. 원본의 제목·작성자 같은 문서 정보(메타데이터)도 함께 보존됩니다.</li>
+      <li><strong>PDF 용량 압축</strong> — 각 페이지를 선택한 DPI로 다시 그린 뒤 JPEG로 바꿔 새 PDF에 넣습니다. 스캔 문서는 크게 줄지만, 글자는 이미지가 되어 선택·검색이 안 됩니다. 원본이 이미 가벼운 PDF라면 오히려 커질 수 있으므로 결과에 원본/결과 용량과 증감률을 표시합니다.</li>
+      <li><strong>PDF → 이미지</strong> — 각 페이지를 선택한 해상도의 PNG(무손실) 또는 JPG(품질 92%)로 그려 ZIP 하나로 묶어 내려받습니다. 글자를 추출(OCR)하지는 않습니다.</li>
+      <li><strong>이미지 → PDF</strong> — 사진을 캔버스에 다시 그려 JPEG 또는 PNG로 새로 인코딩한 뒤 PDF에 넣습니다. 그래서 촬영 기기·촬영 시각·GPS 위치 같은 EXIF 메타데이터가 결과에서 제거됩니다. 사진은 여백 안에 비율을 지켜 가운데 정렬됩니다.</li>
+    </ul>
+
+    <h2>이런 문서는 이렇게 쓰세요</h2>
+    <ul>
+      <li><strong>계약서·신분증 사본·이력서·세금 서류</strong>처럼 민감한 문서는 이 도구처럼 처리 화면에 업로드 경고가 없는 로컬 도구로 다루는 편이 안전합니다.</li>
+      <li><strong>암호가 걸린 PDF</strong>는 열 수 없습니다. PDF 뷰어에서 암호를 해제한 사본을 만든 뒤 올려 주세요.</li>
+      <li><strong>글자 선택이 꼭 필요한 서류</strong>는 압축 대신 합치기·분할·페이지 정리를 쓰세요. 압축 결과는 이미지 PDF가 됩니다.</li>
+      <li>결과 파일은 제출 전에 반드시 열어 <strong>페이지 수·순서·회전 방향</strong>을 확인하세요. 원본 파일은 읽기만 하며 수정되지 않습니다.</li>
+      <li>공용 PC에서는 작업이 끝나면 탭을 닫으세요. 문서는 메모리에만 있었으므로 닫으면 사라지고, 브라우저 캐시에는 문서 내용이 저장되지 않습니다.</li>
+    </ul>
+
+    <h2>개인정보 보호 체크리스트</h2>
+    <ul>
+      <li>서버 업로드 없음 — 문서는 기기 메모리에서만 처리됩니다.</li>
+      <li>엔진 요청에도 문서 내용 없음 — CDN으로 나가는 것은 코드 파일 요청뿐입니다.</li>
+      <li>결과 다운로드는 사용자가 버튼을 누를 때만 일어납니다.</li>
+      <li>이미지 → PDF는 사진의 EXIF·GPS를 제거하고, 합치기·분할·정리는 원본 문서 정보를 그대로 유지합니다(원문 그대로 보존이 목적이기 때문입니다).</li>
+    </ul>
+  </section>
+
+  <section class="card" id="faq-card">
+    <div class="card-head"><h2>자주 묻는 질문 (FAQ)</h2></div>
+    <details class="faq">
+      <summary>내 PDF와 이미지가 서버로 전송되나요?</summary>
+      <p>아니요. 문서와 이미지는 브라우저 메모리 안에서만 열리고 처리됩니다. 합치기·분할·정리·압축·이미지 변환 모두 사용자의 기기에서 실행되며, 사이트에는 파일을 받는 서버가 아예 없습니다. 인터넷으로 나가는 요청은 도구 엔진(pdf-lib, pdf.js)을 CDN에서 내려받는 요청뿐이고, 그 요청에도 문서 내용은 담기지 않습니다.</p>
+    </details>
+    <details class="faq">
+      <summary>인터넷을 끊어도 사용할 수 있나요?</summary>
+      <p>엔진 파일을 한 번 내려받아 브라우저 캐시에 저장한 뒤에는 인터넷 연결 없이도 동작합니다. pdf-lib(약 0.5MB)은 합치기·분할·정리·이미지→PDF에, pdf.js(약 2.3MB)는 썸네일 미리보기와 압축·PDF→이미지 변환에 쓰입니다. 처음 사용할 때만 내려받으므로, 오프라인에서 쓰려면 미리 한 번 열어 두세요.</p>
+    </details>
+    <details class="faq">
+      <summary>합치기·분할·페이지 정리에서 원본 화질이 떨어지나요?</summary>
+      <p>떨어지지 않습니다. 이 기능들은 각 페이지를 이미지로 다시 그리지 않고 원본 PDF의 페이지 객체를 그대로 복사해 새 문서에 옮깁니다. 그래서 글자 선택·검색·벡터 선·해상도가 그대로 유지되고 회전만 새로 지정합니다. 다만 원본에 들어 있던 제목·작성자 같은 문서 정보(메타데이터)도 함께 보존됩니다.</p>
+    </details>
+    <details class="faq">
+      <summary>PDF 용량 압축은 어떤 원리이고, 원본보다 커질 수도 있나요?</summary>
+      <p>압축은 각 페이지를 지정한 DPI 해상도로 다시 렌더링한 뒤 JPEG 이미지로 바꿔 새 PDF에 넣는 방식입니다. 스캔 문서처럼 큰 이미지가 들어간 PDF는 크게 줄어들지만, 글자는 이미지가 되어 선택·검색이 안 됩니다. 원본이 이미 가볍게 최적화된 PDF라면 오히려 커질 수 있으므로, 결과에 용량 변화를 표시하고 커졌을 때는 해상도나 품질을 낮추라고 안내합니다.</p>
+    </details>
+    <details class="faq">
+      <summary>암호가 걸린 PDF도 처리할 수 있나요?</summary>
+      <p>지원하지 않습니다. 비밀번호로 암호화된 PDF는 열거나 복사할 수 없으며, 파일을 올리면 '암호로 보호된 PDF는 처리할 수 없습니다'라는 안내가 나옵니다. PDF 뷰어나 인쇄 기능으로 암호를 먼저 해제한 사본을 만든 뒤 다시 올려 주세요. 암호를 입력받는 기능은 일부러 넣지 않았습니다.</p>
+    </details>
+    <details class="faq">
+      <summary>이미지 → PDF로 만들 때 EXIF·위치 정보가 남나요?</summary>
+      <p>남지 않습니다. 사진을 캔버스에 다시 그려 JPEG 또는 PNG로 새로 인코딩한 뒤 PDF에 넣기 때문에, 원본 사진에 들어 있던 촬영 기기·촬영 시각·GPS 위치 같은 EXIF 메타데이터가 결과 PDF에서 제거됩니다. 원본 사진 파일은 읽기만 하며 수정되지 않습니다.</p>
+    </details>
+    <details class="faq">
+      <summary>파일 크기나 페이지 수에 제한이 있나요?</summary>
+      <p>서버 제한은 없고, 이용자의 기기 메모리가 실질적인 한도입니다. 파일당 100MB, 합치기 최대 30개, 이미지 최대 60장까지 안내하며, 이 한도를 넘으면 처리 전에 알려 드립니다. 페이지가 아주 많거나(수백 페이지) 고해상도 압축·이미지 변환은 시간이 걸릴 수 있으니 진행률을 보며 기다리거나 취소 버튼으로 멈추세요. 결과 파일은 저장 전에 반드시 열어 페이지 수와 내용을 확인하세요.</p>
+    </details>
+  </section>
+
+  <div class="ad-slot" data-ad="bottom"><span>애드센스 배치 자리 3</span><small>광고 영역 — 본문 하단</small></div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclaimer">
+      <strong>처리 안내</strong> — 이 페이지는 PDF와 이미지를 서버로 전송하지 않고 브라우저 안에서만 처리합니다. 첫 사용 때 도구 엔진(pdf-lib 약 0.5MB, pdf.js 약 2.3MB)을 CDN에서 내려받아 캐시하며, 문서 내용은 어디에도 전송·저장되지 않습니다. 압축은 페이지를 이미지로 다시 그리므로 글자 선택이 사라집니다. 결과 파일은 저장 전에 열어 확인하세요. 원본 파일은 수정되지 않습니다.
+    </p>
+    <div class="meta">
+      <span>© 2026 PDF 보안 도구 · 합치기·분할·페이지 정리·압축·이미지↔PDF</span>
+      <span>
+        <a href="./privacy.html">개인정보처리방침</a> ·
+        <a href="#tool">맨 위로</a> ·
+        <a href="https://yunhaer.github.io/stock-calc/" rel="noopener">주식 평단가·양도세 계산기</a> ·
+        <a href="https://yunhaer.github.io/dilution-sim/" rel="noopener">CB·유상증자 희석 시뮬레이터</a> ·
+        <a href="https://yunhaer.github.io/image-tools/" rel="noopener">이미지 용량 압축·리사이즈</a> ·
+        <a href="https://yunhaer.github.io/ai-upscaler/" rel="noopener">AI 화질 업스케일러</a> ·
+        <a href="https://yunhaer.github.io/thumb-maker/" rel="noopener">유튜브·블로그 썸네일 제작기</a>
+      </span>
+      <span>문서는 기기 안에서만 처리됩니다</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="wrap" style="padding:20px 0 40px">
+    <p style="font-weight:800">이 도구는 브라우저에서 직접 PDF를 처리하므로 JavaScript가 필요합니다. 브라우저 설정에서 JavaScript를 켠 뒤 다시 열어 주세요.</p>
+  </div>
+</noscript>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ══════════════════════════════════════════════════════════════
+     CORE:START — 순수 로직 (DOM 없이 동작, 그대로 검증 가능)
+     ══════════════════════════════════════════════════════════════ */
+
+  /* CDN URL — verify_cdn.py 로 실제 HTTP 200 + CORS * 를 확인한 고정 버전만 사용한다 */
+  var ENGINE_CDN = {
+    pdfLibVersion: "1.17.1",
+    pdfjsVersion: "6.5.438",
+    pdfLib: [
+      "https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js",
+      "https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"
+    ],
+    pdfjs: [
+      {
+        name: "jsdelivr",
+        module: "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.min.mjs",
+        worker: "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.worker.min.mjs",
+        cmaps: "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/cmaps/",
+        fonts: "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/standard_fonts/",
+        wasm: "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/wasm/"
+      },
+      {
+        name: "unpkg",
+        module: "https://unpkg.com/pdfjs-dist@6.5.438/build/pdf.min.mjs",
+        worker: "https://unpkg.com/pdfjs-dist@6.5.438/build/pdf.worker.min.mjs",
+        cmaps: "https://unpkg.com/pdfjs-dist@6.5.438/cmaps/",
+        fonts: "https://unpkg.com/pdfjs-dist@6.5.438/standard_fonts/",
+        wasm: "https://unpkg.com/pdfjs-dist@6.5.438/wasm/"
+      }
+    ]
+  };
+
+  var LIMITS = { maxFileBytes: 100 * 1024 * 1024, maxMergeFiles: 30, maxImageFiles: 60 };
+  var MM_TO_PT = 72 / 25.4;
+  var A4_PT = [595.28, 841.89];
+  var A4_LANDSCAPE_PT = [841.89, 595.28];
+  var PX_TO_PT = 0.75; /* 96dpi 기준 1px = 0.75pt */
+  var MAX_PDF_PAGE_PT = 14400;
+  var COMPRESS_CAP = { maxEdge: 5000, maxArea: 25000000 };
+  var TOIMG_CAP = { maxEdge: 8000, maxArea: 40000000 };
+
+  function clampNum(value, min, max, dflt) {
+    var n = typeof value === "number" ? value : parseFloat(String(value == null ? "" : value).replace(/[^0-9.\-]/g, ""));
+    if (!isFinite(n)) n = dflt;
+    if (n < min) n = min;
+    if (n > max) n = max;
+    return n;
+  }
+
+  /** 0 B / 482KB / 2.4MB */
+  function formatBytes(bytes) {
+    var n = Number(bytes);
+    if (!isFinite(n) || n <= 0) return "0 B";
+    if (n < 1024) return Math.round(n) + " B";
+    if (n < 1024 * 1024) return Math.round(n / 1024) + "KB";
+    var mb = n / (1024 * 1024);
+    return (mb >= 100 ? Math.round(mb) : Math.round(mb * 10) / 10) + "MB";
+  }
+
+  /** 절감률(%): 원본보다 작아지면 양수, 커지면 음수 */
+  function savingsPct(before, after) {
+    if (!isFinite(before) || !isFinite(after) || before <= 0) return 0;
+    return Math.round((1 - after / before) * 100);
+  }
+
+  function formatPct(pct) {
+    if (pct >= 0) return "−" + pct + "%";
+    return "+" + Math.abs(pct) + "%";
+  }
+
+  /** 파일명에서 확장자를 떼고 안전한 기본 이름으로 정리 */
+  function normalizeBaseName(name, fallback) {
+    var base = String(name == null ? "" : name);
+    var slash = Math.max(base.lastIndexOf("/"), base.lastIndexOf("\\"));
+    if (slash >= 0) base = base.slice(slash + 1);
+    var dot = base.lastIndexOf(".");
+    if (dot > 0) base = base.slice(0, dot);
+    base = base.replace(/[\\/:*?"<>|\u0000-\u001f]/g, "_").replace(/\s+/g, " ").trim().slice(0, 80);
+    if (!base) base = String(fallback || "document");
+    return base;
+  }
+
+  function padNum(n, width) {
+    var s = String(Math.max(0, Math.floor(Number(n) || 0)));
+    while (s.length < width) s = "0" + s;
+    return s;
+  }
+
+  function pagePadWidth(total) {
+    return Math.max(2, String(Math.max(1, Math.floor(Number(total) || 1))).length);
+  }
+
+  function individualPdfName(base, pageNo, total) {
+    return base + "_p" + padNum(pageNo, pagePadWidth(total)) + ".pdf";
+  }
+
+  function imageFileName(base, pageNo, total, ext) {
+    return base + "_p" + padNum(pageNo, pagePadWidth(total)) + "." + String(ext || "png").replace(/^\./, "");
+  }
+
+  /** PDF 시그니처(%PDF)가 앞부분에 있는지 */
+  function hasPdfMagic(bytes) {
+    var n = Math.min((bytes && bytes.length) || 0, 1024);
+    for (var i = 0; i + 4 <= n; i++) {
+      if (bytes[i] === 0x25 && bytes[i + 1] === 0x50 && bytes[i + 2] === 0x44 && bytes[i + 3] === 0x46) return true;
+    }
+    return false;
+  }
+
+  /**
+   * 페이지 범위 문자열 파싱: "1-3, 5, 7-9" → [1,2,3,5,7,8,9]
+   * 반환: { ok, pages(1-based·중복 제거·오름차순), errors[] }
+   */
+  function parsePageRange(text, total) {
+    var errors = [];
+    var pages = [];
+    var t = Math.floor(Number(total) || 0);
+    var raw = String(text == null ? "" : text).trim();
+    if (t < 1) return { ok: false, pages: [], errors: ["PDF 페이지 수가 올바르지 않습니다."] };
+    if (!raw) return { ok: false, pages: [], errors: ["페이지 범위를 입력해 주세요. 예: 1-3, 5, 7-9"] };
+    var tokens = raw.split(/[\s,;]+/).filter(Boolean);
+    if (!tokens.length) return { ok: false, pages: [], errors: ["페이지 범위를 입력해 주세요. 예: 1-3, 5, 7-9"] };
+    var seen = {};
+    tokens.forEach(function (tok) {
+      var m;
+      if ((m = /^(\d+)[\-~–](\d+)$/.exec(tok))) {
+        var a = parseInt(m[1], 10), b = parseInt(m[2], 10);
+        if (a > b) { errors.push("‘" + tok + "’ 범위는 시작(" + a + ")이 끝(" + b + ")보다 큽니다."); return; }
+        if (a < 1 || b > t) { errors.push("‘" + tok + "’ 범위가 페이지 수(" + t + ")를 벗어납니다."); return; }
+        for (var p = a; p <= b; p++) { if (!seen[p]) { seen[p] = 1; pages.push(p); } }
+      } else if ((m = /^\d+$/.exec(tok))) {
+        var n = parseInt(tok, 10);
+        if (n < 1 || n > t) { errors.push(n + "번 페이지는 없습니다 (이 PDF는 " + t + "페이지)."); return; }
+        if (!seen[n]) { seen[n] = 1; pages.push(n); }
+      } else {
+        errors.push("‘" + tok + "’은(는) 페이지 번호 형식이 아닙니다.");
+      }
+    });
+    pages.sort(function (x, y) { return x - y; });
+    if (!errors.length && !pages.length) errors.push("선택된 페이지가 없습니다.");
+    return { ok: errors.length === 0 && pages.length > 0, pages: pages, errors: errors };
+  }
+
+  /** 0-based 인덱스 목록 → "1-3, 5, 7-9" */
+  function formatPageList(idxs) {
+    var sorted = (idxs || []).map(function (x) { return Math.floor(Number(x)) + 1; })
+      .filter(function (n) { return n >= 1; }).sort(function (a, b) { return a - b; });
+    var uniq = [];
+    sorted.forEach(function (n) { if (uniq.indexOf(n) < 0) uniq.push(n); });
+    var out = [];
+    var i = 0;
+    while (i < uniq.length) {
+      var j = i;
+      while (j + 1 < uniq.length && uniq[j + 1] === uniq[j] + 1) j++;
+      out.push(i === j ? String(uniq[i]) : uniq[i] + "-" + uniq[j]);
+      i = j + 1;
+    }
+    return out.join(", ");
+  }
+
+  /** 배열에서 from 위치의 항목을 to 위치로 옮긴 새 배열(원본 불변) */
+  function moveItem(arr, from, to) {
+    var a = (arr || []).slice();
+    if (!a.length) return a;
+    var f = Math.max(0, Math.min(a.length - 1, Math.floor(Number(from) || 0)));
+    var t = Math.max(0, Math.min(a.length - 1, Math.floor(Number(to) || 0)));
+    if (f === t) return a;
+    var item = a.splice(f, 1)[0];
+    a.splice(t, 0, item);
+    return a;
+  }
+
+  function moveBy(arr, index, delta) {
+    var a = arr || [];
+    var f = Math.floor(Number(index) || 0);
+    var t = f + Math.floor(Number(delta) || 0);
+    if (t < 0 || t >= a.length) return a.slice();
+    return moveItem(a, f, t);
+  }
+
+  /** 파일 하나에 속한 페이지 블록 전체를 이웃 파일 앞(-1) 또는 뒤(+1)로 이동 */
+  function moveFileBlock(pages, fileId, neighborId, where) {
+    var all = (pages || []).slice();
+    var block = all.filter(function (x) { return x.fid === fileId; });
+    if (!block.length) return all;
+    var rest = all.filter(function (x) { return x.fid !== fileId; });
+    var idxs = [];
+    rest.forEach(function (x, i) { if (x.fid === neighborId) idxs.push(i); });
+    if (!idxs.length) return all;
+    var at = where < 0 ? idxs[0] : idxs[idxs.length - 1] + 1;
+    return rest.slice(0, at).concat(block, rest.slice(at));
+  }
+
+  /** 페이지 배열에 나타난 순서대로 파일 id 목록 */
+  function fileOrder(pages) {
+    var out = [];
+    (pages || []).forEach(function (x) { if (out.indexOf(x.fid) < 0) out.push(x.fid); });
+    return out;
+  }
+
+  function normalizeRotation(deg) {
+    var n = Math.round(Number(deg) || 0) % 360;
+    return n < 0 ? n + 360 : n;
+  }
+
+  function addRotation(current, delta) {
+    return normalizeRotation((Number(current) || 0) + (Number(delta) || 0));
+  }
+
+  /**
+   * 이미지 → PDF 페이지 배치 계산
+   * opts: { size: "a4"|"a4l"|"a4auto"|"original", marginMm }
+   * 반환: { pageW, pageH, x, y, drawW, drawH, margin, size } (단위 pt)
+   */
+  function computeImagePage(imgW, imgH, opts) {
+    var w = Math.max(1, Number(imgW) || 1);
+    var h = Math.max(1, Number(imgH) || 1);
+    var o = opts || {};
+    var size = o.size || "a4";
+    var marginMm = clampNum(o.marginMm == null ? 0 : o.marginMm, 0, 50, 0);
+    var margin = marginMm * MM_TO_PT;
+    if (size === "original") {
+      var dw = w * PX_TO_PT, dh = h * PX_TO_PT;
+      var maxW = MAX_PDF_PAGE_PT - 2 * margin, maxH = MAX_PDF_PAGE_PT - 2 * margin;
+      var k = Math.min(1, maxW / dw, maxH / dh);
+      dw *= k; dh *= k;
+      return { pageW: dw + 2 * margin, pageH: dh + 2 * margin, x: margin, y: margin, drawW: dw, drawH: dh, margin: margin, size: size };
+    }
+    var dims;
+    if (size === "a4l") dims = A4_LANDSCAPE_PT.slice();
+    else if (size === "a4auto") dims = (w > h) ? A4_LANDSCAPE_PT.slice() : A4_PT.slice();
+    else dims = A4_PT.slice();
+    var availW = dims[0] - 2 * margin, availH = dims[1] - 2 * margin;
+    if (availW < 20 || availH < 20) { margin = 0; availW = dims[0]; availH = dims[1]; }
+    var scale = Math.min(availW / w, availH / h);
+    var drawW = w * scale, drawH = h * scale;
+    return {
+      pageW: dims[0], pageH: dims[1],
+      x: (dims[0] - drawW) / 2, y: (dims[1] - drawH) / 2,
+      drawW: drawW, drawH: drawH, margin: margin, size: size
+    };
+  }
+
+  /** 렌더링 배율: DPI 기준이되 최대 변·최대 면적 상한으로 축소 */
+  function computeRenderScale(pageW, pageH, dpi, cap) {
+    var w = Math.max(1, Number(pageW) || 1), h = Math.max(1, Number(pageH) || 1);
+    var want = clampNum(dpi, 12, 1200, 110) / 72;
+    var c = cap || COMPRESS_CAP;
+    var maxEdge = c.maxEdge || 5000, maxArea = c.maxArea || 25000000;
+    var s = want;
+    if (Math.max(w, h) * s > maxEdge) s = maxEdge / Math.max(w, h);
+    if (w * h * s * s > maxArea) s = Math.sqrt(maxArea / (w * h));
+    var capped = s < want - 1e-9;
+    /* 상한에 걸렸을 때는 내림해서 최대 변·면적 상한을 절대 넘지 않게 한다 */
+    var fw = Math.max(1, capped ? Math.floor(w * s) : Math.round(w * s));
+    var fh = Math.max(1, capped ? Math.floor(h * s) : Math.round(h * s));
+    return { scale: s, capped: capped, w: fw, h: fh };
+  }
+
+  /* ── ZIP (무압축 store) ── */
+  var CRC_TABLE = (function () {
+    var t = new Uint32Array(256);
+    for (var n = 0; n < 256; n++) {
+      var c = n;
+      for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
+      t[n] = c >>> 0;
+    }
+    return t;
+  })();
+
+  function crc32(bytes) {
+    var c = 0xFFFFFFFF;
+    for (var i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+
+  function buildZip(files, date) {
+    var enc = new TextEncoder();
+    var d = date instanceof Date ? date : new Date();
+    var dosTime = ((d.getHours() & 31) << 11) | ((d.getMinutes() & 63) << 5) | ((Math.floor(d.getSeconds() / 2)) & 31);
+    var dosDate = (((d.getFullYear() - 1980) & 127) << 9) | (((d.getMonth() + 1) & 15) << 5) | (d.getDate() & 31);
+    var parts = [], central = [], offset = 0;
+
+    files.forEach(function (f) {
+      var name = enc.encode(f.name);
+      var data = f.data instanceof Uint8Array ? f.data : new Uint8Array(f.data);
+      var crc = crc32(data);
+
+      var local = new Uint8Array(30 + name.length);
+      var lv = new DataView(local.buffer);
+      lv.setUint32(0, 0x04034b50, true);
+      lv.setUint16(4, 20, true);
+      lv.setUint16(6, 0x0800, true);      /* 파일명 UTF-8 */
+      lv.setUint16(8, 0, true);           /* 무압축(store) */
+      lv.setUint16(10, dosTime, true);
+      lv.setUint16(12, dosDate, true);
+      lv.setUint32(14, crc, true);
+      lv.setUint32(18, data.length, true);
+      lv.setUint32(22, data.length, true);
+      lv.setUint16(26, name.length, true);
+      lv.setUint16(28, 0, true);
+      local.set(name, 30);
+
+      var cd = new Uint8Array(46 + name.length);
+      var cv = new DataView(cd.buffer);
+      cv.setUint32(0, 0x02014b50, true);
+      cv.setUint16(4, 20, true);
+      cv.setUint16(6, 20, true);
+      cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, 0, true);
+      cv.setUint16(12, dosTime, true);
+      cv.setUint16(14, dosDate, true);
+      cv.setUint32(16, crc, true);
+      cv.setUint32(20, data.length, true);
+      cv.setUint32(24, data.length, true);
+      cv.setUint16(28, name.length, true);
+      /* extra 0 · comment 0 · disk 0 · int attr 0 · ext attr 0 */
+      cv.setUint32(42, offset, true);
+      cd.set(name, 46);
+
+      parts.push(local, data);
+      central.push(cd);
+      offset += local.length + data.length;
+    });
+
+    var cdSize = central.reduce(function (a, c) { return a + c.length; }, 0);
+    var eocd = new Uint8Array(22);
+    var ev = new DataView(eocd.buffer);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(8, files.length, true);
+    ev.setUint16(10, files.length, true);
+    ev.setUint32(12, cdSize, true);
+    ev.setUint32(16, offset, true);
+
+    var out = new Uint8Array(offset + cdSize + 22);
+    var p = 0;
+    parts.forEach(function (x) { out.set(x, p); p += x.length; });
+    central.forEach(function (x) { out.set(x, p); p += x.length; });
+    out.set(eocd, p);
+    return out;
+  }
+
+  /** 같은 이름이 겹치면 -2, -3 을 붙인다 */
+  function uniqueNames(names) {
+    var used = {};
+    return names.map(function (n) {
+      if (!used[n]) { used[n] = 1; return n; }
+      used[n] += 1;
+      var dot = n.lastIndexOf(".");
+      var base = dot > 0 ? n.slice(0, dot) : n;
+      var ext = dot > 0 ? n.slice(dot) : "";
+      var candidate = base + "-" + used[n] + ext;
+      while (used[candidate]) { used[n] += 1; candidate = base + "-" + used[n] + ext; }
+      used[candidate] = 1;
+      return candidate;
+    });
+  }
+
+  /* ══════════════ CORE:END ══════════════ */
+
+  /* ══════════════════════════════════════════════════════════════
+     DOM · 상태 · 엔진 로딩
+     ══════════════════════════════════════════════════════════════ */
+
+  function $(id) { return document.getElementById(id); }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function tick() {
+    return new Promise(function (resolve) { setTimeout(resolve, 0); });
+  }
+
+  var State = {
+    tab: "merge",
+    engine: { pdfLib: null, pdfjs: null, pdfLibSrc: "", pdfjsSrc: null, loading: {} },
+    merge: { files: [], pages: [] },
+    split: { doc: null, selected: [], thumbToken: 0 },
+    org: { doc: null, items: [], thumbToken: 0 },
+    img: { files: [] },
+    cmp: { doc: null, kind: "compress", imgfmt: "jpg" },
+    busy: false,
+    cancelled: false,
+    renderTask: null,
+    result: null,
+    seq: 1
+  };
+
+  function nextId(prefix) { return prefix + (State.seq++); }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $("toast");
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2600);
+  }
+
+  function showNotice(msg, kind) {
+    var n = $("notice");
+    n.textContent = msg || "";
+    n.className = "notice" + (msg ? (" is-on" + (kind ? " is-" + kind : "")) : "");
+  }
+
+  function clearNotice() {
+    var n = $("notice");
+    n.textContent = "";
+    n.className = "notice";
+  }
+
+  function hideResult() {
+    $("result-card").classList.add("is-hidden");
+  }
+
+  function showResult(res) {
+    State.result = res;
+    var titleEl = $("res-title");
+    titleEl.textContent = "";
+    var num = el("span", "num", "✓");
+    titleEl.appendChild(num);
+    titleEl.appendChild(document.createTextNode(" " + (res.title || "결과")));
+    $("res-main").textContent = res.main || "";
+    $("res-sub").textContent = res.sub || "";
+    var pillsEl = $("res-pills");
+    pillsEl.textContent = "";
+    (res.pills || []).forEach(function (p) {
+      pillsEl.appendChild(el("span", "pill" + (p.cls ? " " + p.cls : ""), p.text));
+    });
+    var warnEl = $("res-warn");
+    if (res.warn) { warnEl.textContent = res.warn; warnEl.classList.remove("is-hidden"); }
+    else { warnEl.textContent = ""; warnEl.classList.add("is-hidden"); }
+    $("dl-name").textContent = res.name + " · " + formatBytes(res.blob.size);
+    $("result-card").classList.remove("is-hidden");
+    try { $("result-card").scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) { /* noop */ }
+  }
+
+  function downloadBlob(blob, name) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+  }
+
+  /* ── 엔진 상태 배지 ── */
+  function setEngineBadge(kind, text) {
+    var box = $("engine-status");
+    box.className = "engine" + (kind ? " is-" + kind : "");
+    $("engine-text").textContent = text;
+  }
+
+  function engineLoadingText() {
+    return "엔진 불러오는 중… (최초 1회 CDN 다운로드)";
+  }
+
+  function engineReadyText() {
+    var e = State.engine;
+    if (e.pdfLib && e.pdfjs) return "엔진 준비 완료 (pdf-lib · pdf.js) · 문서는 기기 안에서만 처리됩니다";
+    if (e.pdfLib) return "엔진 준비 완료 (pdf-lib) · 문서는 기기 안에서만 처리됩니다";
+    if (e.pdfjs) return "엔진 준비 완료 (pdf.js) · 문서는 기기 안에서만 처리됩니다";
+    return "엔진 대기 중 · 문서는 기기 안에서만 처리됩니다";
+  }
+
+  function loadScriptWithTimeout(url, ms) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      var done = false;
+      var timer = setTimeout(function () {
+        if (done) return;
+        done = true;
+        try { s.remove(); } catch (e) { /* noop */ }
+        reject(new Error("timeout"));
+      }, ms || 25000);
+      s.src = url;
+      s.async = true;
+      s.onload = function () { if (done) return; done = true; clearTimeout(timer); resolve(url); };
+      s.onerror = function () { if (done) return; done = true; clearTimeout(timer); try { s.remove(); } catch (e) { /* noop */ } reject(new Error("network")); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function importWithTimeout(url, ms) {
+    return new Promise(function (resolve, reject) {
+      var done = false;
+      var timer = setTimeout(function () { if (done) return; done = true; reject(new Error("timeout")); }, ms || 25000);
+      import(url).then(function (m) {
+        if (done) return; done = true; clearTimeout(timer); resolve(m);
+      }, function (e) {
+        if (done) return; done = true; clearTimeout(timer); reject(e);
+      });
+    });
+  }
+
+  function ensurePdfLib() {
+    var e = State.engine;
+    if (e.pdfLib) return Promise.resolve(e.pdfLib);
+    if (e.loading.pdfLib) return e.loading.pdfLib;
+    setEngineBadge("loading", engineLoadingText());
+    e.loading.pdfLib = (function () {
+      var i = 0;
+      function tryNext(lastErr) {
+        if (i >= ENGINE_CDN.pdfLib.length) {
+          delete e.loading.pdfLib;
+          setEngineBadge("err", "엔진을 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.");
+          return Promise.reject(new Error("PDF 처리 엔진(pdf-lib)을 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요."));
+        }
+        var url = ENGINE_CDN.pdfLib[i++];
+        var chain = window.PDFLib && window.PDFLib.PDFDocument ? Promise.resolve(url) : loadScriptWithTimeout(url, 25000);
+        return chain.then(function () {
+          if (!window.PDFLib || !window.PDFLib.PDFDocument) throw new Error("invalid module");
+          e.pdfLib = window.PDFLib;
+          e.pdfLibSrc = url;
+          setEngineBadge("ok", engineReadyText());
+          return e.pdfLib;
+        }).catch(function (err) { return tryNext(err || lastErr); });
+      }
+      return tryNext(null);
+    })();
+    return e.loading.pdfLib;
+  }
+
+  function ensurePdfjs() {
+    var e = State.engine;
+    if (e.pdfjs) return Promise.resolve(e.pdfjs);
+    if (e.loading.pdfjs) return e.loading.pdfjs;
+    setEngineBadge("loading", engineLoadingText());
+    e.loading.pdfjs = (function () {
+      var i = 0;
+      function tryNext() {
+        if (i >= ENGINE_CDN.pdfjs.length) {
+          delete e.loading.pdfjs;
+          setEngineBadge("err", "엔진을 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.");
+          return Promise.reject(new Error("PDF 미리보기 엔진(pdf.js)을 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요."));
+        }
+        var c = ENGINE_CDN.pdfjs[i++];
+        return importWithTimeout(c.module, 25000).then(function (mod) {
+          if (!mod || !mod.getDocument || !mod.GlobalWorkerOptions) throw new Error("invalid module");
+          mod.GlobalWorkerOptions.workerSrc = c.worker;
+          e.pdfjs = mod;
+          e.pdfjsSrc = c;
+          setEngineBadge("ok", engineReadyText());
+          return mod;
+        }).catch(function () { return tryNext(); });
+      }
+      return tryNext();
+    })();
+    return e.loading.pdfjs;
+  }
+
+  function pdfjsOpenOptions() {
+    var c = State.engine.pdfjsSrc || ENGINE_CDN.pdfjs[0];
+    return {
+      cMapUrl: c.cmaps,
+      cMapPacked: true,
+      standardFontDataUrl: c.fonts,
+      wasmUrl: c.wasm
+    };
+  }
+
+  /* ── 파일 읽기 ── */
+  function fileToBytes(file) {
+    if (file && typeof file.arrayBuffer === "function") {
+      return file.arrayBuffer().then(function (buf) { return new Uint8Array(buf); });
+    }
+    return new Promise(function (resolve, reject) {
+      var r = new FileReader();
+      r.onload = function () { resolve(new Uint8Array(r.result)); };
+      r.onerror = function () { reject(new Error("파일을 읽지 못했습니다.")); };
+      r.readAsArrayBuffer(file);
+    });
+  }
+
+  function isPdfFile(file) {
+    var name = (file && file.name) || "";
+    var type = ((file && file.type) || "").toLowerCase();
+    return type === "application/pdf" || /\.pdf$/i.test(name);
+  }
+
+  function isImageFile(file) {
+    var name = (file && file.name) || "";
+    var type = ((file && file.type) || "").toLowerCase();
+    return /^image\/(jpeg|jpg|png|webp)$/.test(type) || /\.(jpe?g|png|webp)$/i.test(name);
+  }
+
+  function imageMimeOf(file) {
+    var type = ((file && file.type) || "").toLowerCase();
+    if (/^image\/(jpeg|jpg)$/.test(type)) return "image/jpeg";
+    if (type === "image/png") return "image/png";
+    if (type === "image/webp") return "image/webp";
+    var name = ((file && file.name) || "").toLowerCase();
+    if (/\.png$/.test(name)) return "image/png";
+    if (/\.webp$/.test(name)) return "image/webp";
+    if (/\.jpe?g$/.test(name)) return "image/jpeg";
+    return "";
+  }
+
+  function isEncryptedError(err) {
+    var s = String((err && (err.name || "")) + " " + (err && err.message ? err.message : err) + " " + (err || ""));
+    return /encrypt/i.test(s) || /password/i.test(s);
+  }
+
+  function canvasToBlob(canvas, type, quality) {
+    return new Promise(function (resolve, reject) {
+      if (!canvas.toBlob) { reject(new Error("이 브라우저는 이미지 인코딩을 지원하지 않습니다.")); return; }
+      canvas.toBlob(function (b) {
+        if (b) resolve(b);
+        else reject(new Error("이미지를 변환하지 못했습니다."));
+      }, type, quality);
+    });
+  }
+
+  /* ── 진행률 / 바쁨 상태 ── */
+  function setProgress(frac, label) {
+    var pct = Math.max(0, Math.min(100, Math.round(frac * 100)));
+    $("prog-fill").style.width = pct + "%";
+    $("prog-pct").textContent = pct + "%";
+    $("prog-bar").setAttribute("aria-valuenow", String(pct));
+    if (label != null) $("prog-label").textContent = label;
+  }
+
+  function setBusy(on) {
+    State.busy = on;
+    if (on) State.cancelled = false;
+    $("progress").classList.toggle("is-hidden", !on);
+    if (!on) {
+      State.renderTask = null;
+      $("prog-fill").style.width = "0%";
+      $("prog-pct").textContent = "0%";
+      $("prog-bar").setAttribute("aria-valuenow", "0");
+      $("prog-label").textContent = "";
+    }
+    document.querySelectorAll(".tab").forEach(function (b) { b.disabled = on; });
+    refreshButtons();
+  }
+
+  function checkCancel() {
+    if (State.cancelled) {
+      var e = new Error("__cancelled__");
+      e.cancelled = true;
+      throw e;
+    }
+  }
+
+  async function runJob(label, work) {
+    if (State.busy) return;
+    clearNotice();
+    hideResult();
+    setBusy(true);
+    setProgress(0, label);
+    try {
+      await work();
+    } catch (e) {
+      if (e && e.cancelled) {
+        showNotice("작업을 취소했습니다. 결과는 만들어지지 않았습니다.", "warn");
+      } else {
+        showNotice((e && e.message) || "처리 중 오류가 발생했습니다.", "err");
+      }
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function refreshButtons() {
+    renderMerge();
+    updateSplitCount();
+    renderOrg();
+    renderImgList();
+    renderCmp();
+  }
+
+  /* ── 탭 ── */
+  var TABS = ["merge", "split", "organize", "img2pdf", "compress"];
+
+  function setTab(tab) {
+    if (State.busy || TABS.indexOf(tab) < 0) return;
+    State.tab = tab;
+    document.querySelectorAll(".tab").forEach(function (b) {
+      var on = b.dataset.tab === tab;
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      b.tabIndex = on ? 0 : -1;
+    });
+    TABS.forEach(function (t) { $("panel-" + t).classList.toggle("is-hidden", t !== tab); });
+    clearNotice();
+    hideResult();
+  }
+
+  /* ── 드롭존 연결 ── */
+  function wireDropzone(dropId, inputId, pickBtnId, onFiles) {
+    var dz = $(dropId), input = $(inputId), pick = $(pickBtnId);
+    dz.addEventListener("click", function (e) { if (e.target.closest("button")) return; if (!State.busy) input.click(); });
+    dz.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (!State.busy) input.click(); }
+    });
+    pick.addEventListener("click", function (e) { e.stopPropagation(); if (!State.busy) input.click(); });
+    input.addEventListener("change", function () {
+      var fs = input.files;
+      if (fs && fs.length) onFiles(fs);
+      input.value = "";
+    });
+    ["dragenter", "dragover"].forEach(function (ev) {
+      dz.addEventListener(ev, function (e) { e.preventDefault(); e.stopPropagation(); if (!State.busy) dz.classList.add("is-drag"); });
+    });
+    ["dragleave", "dragend"].forEach(function (ev) {
+      dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.remove("is-drag"); });
+    });
+    dz.addEventListener("drop", function (e) {
+      e.preventDefault(); e.stopPropagation(); dz.classList.remove("is-drag");
+      if (State.busy) return;
+      var files = e.dataTransfer && e.dataTransfer.files;
+      if (files && files.length) onFiles(files);
+    });
+  }
+
+  /* ── 드래그 재정렬 (파일·페이지·이미지·정리 카드 공용) ── */
+  var Drag = { type: null, key: null };
+
+  function attachDrag(container, type) {
+    container.addEventListener("dragstart", function (e) {
+      var row = e.target.closest && e.target.closest("[draggable='true']");
+      if (!row || State.busy) return;
+      Drag.type = type;
+      Drag.key = type === "file" ? row.dataset.fid : type === "page" ? row.dataset.pid : type === "img" ? row.dataset.iid : row.dataset.uid;
+      row.classList.add("is-dragging");
+      if (e.dataTransfer) {
+        e.dataTransfer.effectAllowed = "move";
+        try { e.dataTransfer.setData("text/plain", Drag.key); } catch (err) { /* noop */ }
+      }
+    });
+    container.addEventListener("dragover", function (e) {
+      var row = e.target.closest && e.target.closest("[draggable='true']");
+      if (!row || !Drag.type) return;
+      e.preventDefault();
+      if (e.dataTransfer) e.dataTransfer.dropEffect = "move";
+      row.classList.add("is-over");
+    });
+    container.addEventListener("dragleave", function (e) {
+      var row = e.target.closest && e.target.closest("[draggable='true']");
+      if (row) row.classList.remove("is-over");
+    });
+    container.addEventListener("drop", function (e) {
+      var row = e.target.closest && e.target.closest("[draggable='true']");
+      if (!row || !Drag.type || Drag.type !== type) return;
+      e.preventDefault();
+      var key = type === "file" ? row.dataset.fid : type === "page" ? row.dataset.pid : type === "img" ? row.dataset.iid : row.dataset.uid;
+      dropDrag(type, Drag.key, key);
+      Drag.type = null;
+      Drag.key = null;
+    });
+    container.addEventListener("dragend", function () {
+      container.querySelectorAll(".is-dragging,.is-over").forEach(function (x) { x.classList.remove("is-dragging"); x.classList.remove("is-over"); });
+      Drag.type = null;
+      Drag.key = null;
+    });
+  }
+
+  function dropDrag(type, fromKey, toKey) {
+    if (!fromKey || !toKey || fromKey === toKey) return;
+    if (type === "file") {
+      var order = fileOrder(State.merge.pages);
+      var fi = order.indexOf(fromKey), ti = order.indexOf(toKey);
+      if (fi < 0 || ti < 0) return;
+      State.merge.pages = fi < ti ? moveFileBlock(State.merge.pages, fromKey, toKey, +1) : moveFileBlock(State.merge.pages, fromKey, toKey, -1);
+      renderMerge();
+    } else if (type === "page") {
+      var pi = -1, pj = -1;
+      State.merge.pages.forEach(function (x, i) { if (x.fid + ":" + x.p === fromKey) pi = i; if (x.fid + ":" + x.p === toKey) pj = i; });
+      if (pi < 0 || pj < 0) return;
+      State.merge.pages = moveItem(State.merge.pages, pi, pj);
+      renderMerge();
+    } else if (type === "img") {
+      var a = -1, b = -1;
+      State.img.files.forEach(function (x, i) { if (x.id === fromKey) a = i; if (x.id === toKey) b = i; });
+      if (a < 0 || b < 0) return;
+      State.img.files = moveItem(State.img.files, a, b);
+      renderImgList();
+    } else if (type === "org") {
+      var c = -1, d = -1;
+      State.org.items.forEach(function (x, i) { if (x.uid === fromKey) c = i; if (x.uid === toKey) d = i; });
+      if (c < 0 || d < 0) return;
+      State.org.items = moveItem(State.org.items, c, d);
+      renderOrg();
+    }
+  }
+
+  /* ── 썸네일 렌더링 ── */
+  function makeThumb(docState, pageIndex, maxEdge) {
+    return docState.pdfDoc.getPage(pageIndex + 1).then(function (page) {
+      var base = page.getViewport({ scale: 1 });
+      var scale = Math.min(2, maxEdge / Math.max(base.width, base.height));
+      var vp = page.getViewport({ scale: scale });
+      var canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(vp.width));
+      canvas.height = Math.max(1, Math.round(vp.height));
+      var ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      var task = page.render({ canvasContext: ctx, viewport: vp, canvas: canvas });
+      return task.promise.then(function () {
+        var url = canvas.toDataURL("image/jpeg", 0.85);
+        canvas.width = 0; canvas.height = 0;
+        return url;
+      });
+    });
+  }
+
+  async function renderThumbs(docState, onEach, noteEl) {
+    var token = ++docState.thumbToken;
+    var total = docState.numPages;
+    for (var i = 0; i < total; i++) {
+      if (docState.destroyed || docState.thumbToken !== token) return;
+      if (!docState.thumbs[i]) {
+        try {
+          var url = await makeThumb(docState, i, 220);
+          if (docState.destroyed || docState.thumbToken !== token) return;
+          docState.thumbs[i] = url;
+          onEach(i, url);
+        } catch (e) { /* 썸네일 하나 실패해도 나머지는 계속 */ }
+      }
+      if (noteEl) noteEl.textContent = "썸네일 그리는 중… " + (i + 1) + " / " + total;
+      await tick();
+    }
+    if (noteEl && !docState.destroyed && docState.thumbToken === token) noteEl.textContent = "";
+  }
+
+  function closeDoc(docState) {
+    if (!docState) return;
+    docState.destroyed = true;
+    docState.thumbToken++;
+    try { if (docState.pdfDoc && docState.pdfDoc.destroy) docState.pdfDoc.destroy(); } catch (e) { /* noop */ }
+  }
+
+  async function loadSinglePdf(file) {
+    if (!file) throw new Error("PDF 파일을 올려 주세요.");
+    if (!isPdfFile(file)) throw new Error("‘" + file.name + "’은(는) PDF 파일이 아닙니다. PDF 파일만 올릴 수 있습니다.");
+    if (file.size > LIMITS.maxFileBytes) throw new Error("‘" + file.name + "’은(는) 100MB를 넘습니다. 더 작은 PDF를 올려 주세요.");
+    var bytes = await fileToBytes(file);
+    if (!hasPdfMagic(bytes)) throw new Error("‘" + file.name + "’은(는) PDF 파일이 아닙니다.");
+    await ensurePdfLib();
+    var pdfjs = await ensurePdfjs();
+    if (bytes.length === 0) throw new Error("빈 파일입니다.");
+    var task = pdfjs.getDocument(Object.assign({ data: new Uint8Array(bytes) }, pdfjsOpenOptions()));
+    var pdfDoc;
+    try {
+      pdfDoc = await task.promise;
+    } catch (e) {
+      if (e && (e.name === "PasswordException" || /password/i.test(String(e.name) + " " + String(e.message)))) {
+        throw new Error("암호로 보호된 PDF는 처리할 수 없습니다. 암호를 해제한 PDF를 올려 주세요.");
+      }
+      throw new Error("PDF를 열지 못했습니다. 파일이 손상되었거나 지원되지 않는 형식일 수 있습니다.");
+    }
+    return {
+      name: file.name,
+      bytes: bytes,
+      size: bytes.length,
+      pdfDoc: pdfDoc,
+      numPages: pdfDoc.numPages,
+      thumbs: [],
+      thumbToken: 0,
+      destroyed: false
+    };
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     1. PDF 합치기
+     ══════════════════════════════════════════════════════════════ */
+
+  function iconBtn(text, act, label, disabled, extraCls) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "icon-btn" + (extraCls ? " " + extraCls : "");
+    b.dataset.act = act;
+    b.textContent = text;
+    b.setAttribute("aria-label", label);
+    b.title = label;
+    if (disabled) b.disabled = true;
+    return b;
+  }
+
+  async function addMergeFiles(fileList) {
+    var files = Array.prototype.slice.call(fileList || []);
+    if (!files.length) return;
+    if (State.busy) return;
+    clearNotice();
+    var Lib;
+    try { Lib = await ensurePdfLib(); } catch (e) { showNotice(e.message, "err"); return; }
+    var added = 0, errors = [];
+    for (var i = 0; i < files.length; i++) {
+      var f = files[i];
+      try {
+        if (!isPdfFile(f)) throw new Error("‘" + f.name + "’은(는) PDF 파일이 아닙니다.");
+        if (f.size > LIMITS.maxFileBytes) throw new Error("‘" + f.name + "’은(는) 100MB를 넘습니다.");
+        if (State.merge.files.length >= LIMITS.maxMergeFiles) throw new Error("한 번에 최대 " + LIMITS.maxMergeFiles + "개 파일까지 합칠 수 있습니다.");
+        var bytes = await fileToBytes(f);
+        if (!hasPdfMagic(bytes)) throw new Error("‘" + f.name + "’은(는) PDF 파일이 아닙니다.");
+        var doc;
+        try {
+          doc = await Lib.PDFDocument.load(bytes);
+        } catch (e2) {
+          if (isEncryptedError(e2)) throw new Error("‘" + f.name + "’은(는) 암호로 보호된 PDF입니다. 암호를 해제한 뒤 올려 주세요.");
+          throw new Error("‘" + f.name + "’을(를) PDF로 읽지 못했습니다.");
+        }
+        var count = doc.getPageCount();
+        if (!count) throw new Error("‘" + f.name + "’에는 페이지가 없습니다.");
+        var fid = nextId("f");
+        State.merge.files.push({ id: fid, name: f.name, bytes: bytes, size: bytes.length, pageCount: count });
+        for (var p = 0; p < count; p++) State.merge.pages.push({ fid: fid, p: p });
+        added++;
+      } catch (e) {
+        errors.push((e && e.message) || String(e));
+      }
+    }
+    renderMerge();
+    if (errors.length) showNotice(errors.join(" "), "err");
+    else if (added) showNotice(added + "개 PDF를 올렸습니다. 파일·페이지 순서를 바꾼 뒤 병합하세요.", "ok");
+  }
+
+  function renderMerge() {
+    var m = State.merge;
+    var filesEl = $("merge-files"), pagesEl = $("merge-pages");
+    if (!filesEl || !pagesEl) return;
+    filesEl.textContent = "";
+    pagesEl.textContent = "";
+    var order = fileOrder(m.pages);
+    var byId = {};
+    m.files.forEach(function (f) { byId[f.id] = f; });
+    order.forEach(function (fid, idx) {
+      var f = byId[fid];
+      if (!f) return;
+      var row = el("div", "file-row");
+      row.draggable = true;
+      row.dataset.fid = fid;
+      row.appendChild(el("span", "drag-handle", "⋮⋮"));
+      var meta = el("div", "file-meta");
+      meta.appendChild(el("strong", "", f.name));
+      meta.appendChild(el("span", "", f.pageCount + "페이지 · " + formatBytes(f.size)));
+      row.appendChild(meta);
+      var acts = el("div", "row-acts");
+      acts.appendChild(iconBtn("▲", "file-up", "파일 위로", State.busy || idx === 0));
+      acts.appendChild(iconBtn("▼", "file-down", "파일 아래로", State.busy || idx === order.length - 1));
+      acts.appendChild(iconBtn("✕", "file-remove", "파일 빼기", State.busy, "is-danger"));
+      row.appendChild(acts);
+      filesEl.appendChild(row);
+    });
+    m.pages.forEach(function (pg, idx) {
+      var f = byId[pg.fid];
+      if (!f) return;
+      var row = el("div", "page-row");
+      row.draggable = true;
+      row.dataset.pid = pg.fid + ":" + pg.p;
+      row.dataset.idx = String(idx);
+      row.appendChild(el("span", "drag-handle", "⋮⋮"));
+      row.appendChild(el("span", "page-num-chip", String(idx + 1)));
+      row.appendChild(el("span", "page-file", f.name));
+      row.appendChild(el("span", "page-orig", "원본 " + (pg.p + 1) + "쪽"));
+      var acts2 = el("div", "row-acts");
+      acts2.appendChild(iconBtn("▲", "page-up", "페이지 위로 이동", State.busy || idx === 0));
+      acts2.appendChild(iconBtn("▼", "page-down", "페이지 아래로 이동", State.busy || idx === m.pages.length - 1));
+      row.appendChild(acts2);
+      pagesEl.appendChild(row);
+    });
+    $("merge-files-empty").classList.toggle("is-hidden", order.length > 0);
+    $("merge-pages-empty").classList.toggle("is-hidden", m.pages.length > 0);
+    $("merge-summary").textContent = order.length + "개 파일 · " + m.pages.length + "페이지";
+    $("btn-merge-clear").disabled = State.busy || m.files.length === 0;
+    $("btn-merge").disabled = State.busy || m.pages.length === 0;
+  }
+
+  async function runMerge() {
+    var m = State.merge;
+    if (!m.pages.length) { showNotice("합칠 PDF를 먼저 올려 주세요.", "warn"); return; }
+    await runJob("PDF 병합 준비 중…", async function () {
+      var Lib = await ensurePdfLib();
+      var byId = {};
+      m.files.forEach(function (f) { byId[f.id] = f; });
+      var fids = fileOrder(m.pages);
+      var srcDocs = {};
+      for (var k = 0; k < fids.length; k++) {
+        checkCancel();
+        setProgress(0.4 * (k / Math.max(1, fids.length)), "원본 PDF 여는 중… " + (k + 1) + " / " + fids.length);
+        srcDocs[fids[k]] = await Lib.PDFDocument.load(byId[fids[k]].bytes);
+      }
+      var out = await Lib.PDFDocument.create();
+      var total = m.pages.length;
+      for (var i = 0; i < total; i++) {
+        checkCancel();
+        var pg = m.pages[i];
+        var copied = await out.copyPages(srcDocs[pg.fid], [pg.p]);
+        out.addPage(copied[0]);
+        setProgress(0.4 + 0.55 * ((i + 1) / total), "페이지 합치는 중… " + (i + 1) + " / " + total);
+        if (i % 5 === 4) await tick();
+      }
+      setProgress(0.97, "PDF 저장 중…");
+      await tick();
+      var bytes = await out.save();
+      var base = normalizeBaseName(byId[m.pages[0].fid].name, "merged");
+      var name = base + "_병합.pdf";
+      var blob = new Blob([bytes], { type: "application/pdf" });
+      setProgress(1, "완료");
+      var origBytes = 0;
+      fids.forEach(function (id) { origBytes += byId[id] ? byId[id].size : 0; });
+      showResult({
+        blob: blob, name: name, title: "PDF 병합 완료",
+        main: total + "페이지를 1개 PDF로 합쳤습니다.",
+        sub: fids.length + "개 파일 · " + total + "페이지 · 원본 페이지 그대로 복사(재압축 없음)",
+        pills: [
+          { text: "결과 " + formatBytes(blob.size), cls: "primary" },
+          { text: "원본 합계 " + formatBytes(origBytes) },
+          { text: total + "페이지" }
+        ]
+      });
+    });
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     2. PDF 분할·추출
+     ══════════════════════════════════════════════════════════════ */
+
+  async function loadSplitFile(file) {
+    if (State.busy) return;
+    clearNotice();
+    hideResult();
+    try {
+      setEngineBadge("loading", engineLoadingText());
+      var doc = await loadSinglePdf(file);
+      closeDoc(State.split.doc);
+      State.split.doc = doc;
+      State.split.selected = new Array(doc.numPages).fill(false);
+      renderSplit();
+      startSplitThumbs();
+      showNotice(doc.numPages + "페이지 PDF를 열었습니다. 페이지를 클릭하거나 범위를 입력해 선택하세요.", "ok");
+    } catch (e) {
+      showNotice((e && e.message) || "PDF를 열지 못했습니다.", "err");
+    }
+  }
+
+  function renderSplit() {
+    var sp = State.split;
+    var has = !!sp.doc;
+    $("split-info").classList.toggle("is-hidden", !has);
+    $("split-toolbar").classList.toggle("is-hidden", !has);
+    $("split-actions").classList.toggle("is-hidden", !has);
+    var grid = $("split-grid");
+    grid.textContent = "";
+    if (!has) { $("split-thumb-note").textContent = ""; updateSplitCount(); return; }
+    $("split-info-name").textContent = sp.doc.name;
+    $("split-info-meta").textContent = sp.doc.numPages + "페이지 · " + formatBytes(sp.doc.size);
+    for (var i = 0; i < sp.doc.numPages; i++) {
+      var card = el("div", "page-card" + (sp.selected[i] ? " selected" : ""));
+      card.tabIndex = 0;
+      card.setAttribute("role", "checkbox");
+      card.setAttribute("aria-checked", sp.selected[i] ? "true" : "false");
+      card.setAttribute("aria-label", (i + 1) + "페이지 선택");
+      card.dataset.idx = String(i);
+      card.appendChild(el("span", "check", "✓"));
+      var th = el("div", "thumb");
+      var img = document.createElement("img");
+      img.alt = (i + 1) + "페이지 미리보기";
+      img.dataset.thumb = String(i);
+      if (sp.doc.thumbs[i]) { img.src = sp.doc.thumbs[i]; }
+      else { img.style.display = "none"; th.appendChild(el("span", "ph", "불러오는 중…")); }
+      th.appendChild(img);
+      card.appendChild(th);
+      var cap = el("div", "page-cap");
+      cap.appendChild(el("span", "cap-label", (i + 1) + "페이지"));
+      card.appendChild(cap);
+      grid.appendChild(card);
+    }
+    updateSplitCount();
+  }
+
+  function startSplitThumbs() {
+    var doc = State.split.doc;
+    if (!doc) return;
+    var note = $("split-thumb-note");
+    renderThumbs(doc, function (i, url) {
+      var img = document.querySelector('#split-grid img[data-thumb="' + i + '"]');
+      if (!img) return;
+      img.src = url;
+      img.style.display = "";
+      var ph = img.parentNode ? img.parentNode.querySelector(".ph") : null;
+      if (ph) ph.remove();
+    }, note);
+  }
+
+  function syncSplitCards() {
+    var sp = State.split;
+    document.querySelectorAll("#split-grid .page-card").forEach(function (card) {
+      var i = parseInt(card.dataset.idx, 10);
+      var on = !!sp.selected[i];
+      card.classList.toggle("selected", on);
+      card.setAttribute("aria-checked", on ? "true" : "false");
+    });
+  }
+
+  function selectedIndices() {
+    var out = [];
+    (State.split.selected || []).forEach(function (on, i) { if (on) out.push(i); });
+    return out;
+  }
+
+  function updateSplitCount() {
+    var sp = State.split;
+    var n = selectedIndices().length;
+    var cnt = $("split-count");
+    if (cnt) cnt.textContent = n + "페이지 선택됨";
+    var ex = $("btn-split-extract"), ind = $("btn-split-individual");
+    if (ex) ex.disabled = State.busy || !sp.doc || n === 0;
+    if (ind) ind.disabled = State.busy || !sp.doc;
+  }
+
+  function toggleSplitPage(i) {
+    var sp = State.split;
+    if (!sp.doc || i < 0 || i >= sp.doc.numPages) return;
+    sp.selected[i] = !sp.selected[i];
+    syncSplitCards();
+    updateSplitCount();
+  }
+
+  function setSplitSelection(fn) {
+    var sp = State.split;
+    if (!sp.doc) return;
+    for (var i = 0; i < sp.doc.numPages; i++) sp.selected[i] = !!fn(sp.selected[i], i);
+    syncSplitCards();
+    updateSplitCount();
+  }
+
+  function applySplitRange() {
+    var sp = State.split;
+    if (!sp.doc) return;
+    var res = parsePageRange($("split-range").value, sp.doc.numPages);
+    if (!res.ok) {
+      showNotice(res.errors.join(" "), "err");
+      return;
+    }
+    var pick = {};
+    res.pages.forEach(function (p) { pick[p - 1] = true; });
+    sp.selected = new Array(sp.doc.numPages).fill(false).map(function (_, i) { return !!pick[i]; });
+    syncSplitCards();
+    updateSplitCount();
+    showNotice("범위 ‘" + $("split-range").value.trim() + "’ → " + res.pages.length + "페이지를 선택했습니다.", "ok");
+  }
+
+  async function runSplitExtract() {
+    var sp = State.split;
+    if (!sp.doc) return;
+    var idxs = selectedIndices();
+    if (!idxs.length) { showNotice("추출할 페이지를 먼저 선택해 주세요.", "warn"); return; }
+    await runJob("선택 페이지 추출 준비 중…", async function () {
+      var Lib = await ensurePdfLib();
+      var src = await Lib.PDFDocument.load(sp.doc.bytes);
+      var out = await Lib.PDFDocument.create();
+      var n = idxs.length;
+      for (var k = 0; k < n; k++) {
+        checkCancel();
+        var copied = await out.copyPages(src, [idxs[k]]);
+        out.addPage(copied[0]);
+        setProgress(0.92 * ((k + 1) / n), "페이지 복사 중… " + (k + 1) + " / " + n);
+        if (k % 5 === 4) await tick();
+      }
+      setProgress(0.96, "PDF 저장 중…");
+      await tick();
+      var bytes = await out.save();
+      var base = normalizeBaseName(sp.doc.name, "document");
+      var name = base + "_추출.pdf";
+      var blob = new Blob([bytes], { type: "application/pdf" });
+      setProgress(1, "완료");
+      showResult({
+        blob: blob, name: name, title: "선택 페이지 추출 완료",
+        main: n + "페이지를 새 PDF로 만들었습니다.",
+        sub: "선택한 페이지: " + formatPageList(idxs) + " · 원본 페이지 그대로 복사",
+        pills: [
+          { text: "결과 " + formatBytes(blob.size), cls: "primary" },
+          { text: "원본 " + formatBytes(sp.doc.size) },
+          { text: n + "페이지" }
+        ]
+      });
+    });
+  }
+
+  async function runSplitIndividual() {
+    var sp = State.split;
+    if (!sp.doc) return;
+    var total = sp.doc.numPages;
+    await runJob("낱장 PDF 만드는 중…", async function () {
+      var Lib = await ensurePdfLib();
+      var src = await Lib.PDFDocument.load(sp.doc.bytes);
+      var base = normalizeBaseName(sp.doc.name, "document");
+      var files = [];
+      for (var i = 0; i < total; i++) {
+        checkCancel();
+        var one = await Lib.PDFDocument.create();
+        var copied = await one.copyPages(src, [i]);
+        one.addPage(copied[0]);
+        var bytes = await one.save();
+        files.push({ name: individualPdfName(base, i + 1, total), data: bytes });
+        setProgress(0.95 * ((i + 1) / total), "낱장 PDF " + (i + 1) + " / " + total + " 만드는 중…");
+        await tick();
+      }
+      setProgress(0.97, "ZIP으로 묶는 중…");
+      await tick();
+      var zipBytes = buildZip(files, new Date());
+      var zname = base + "_낱장.zip";
+      var blob = new Blob([zipBytes], { type: "application/zip" });
+      setProgress(1, "완료");
+      showResult({
+        blob: blob, name: zname, title: "낱장 PDF ZIP 완성",
+        main: total + "페이지를 낱장 PDF " + total + "개로 나눠 ZIP에 담았습니다.",
+        sub: "ZIP 안 파일: " + files[0].name + " ~ " + files[files.length - 1].name + " · 각 파일 1페이지",
+        pills: [
+          { text: "ZIP " + formatBytes(blob.size), cls: "primary" },
+          { text: total + "개 PDF" }
+        ]
+      });
+    });
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     3. 페이지 정리
+     ══════════════════════════════════════════════════════════════ */
+
+  async function loadOrgFile(file) {
+    if (State.busy) return;
+    clearNotice();
+    hideResult();
+    try {
+      setEngineBadge("loading", engineLoadingText());
+      var doc = await loadSinglePdf(file);
+      closeDoc(State.org.doc);
+      State.org.doc = doc;
+      State.org.items = [];
+      for (var i = 0; i < doc.numPages; i++) State.org.items.push({ uid: nextId("o"), src: i, rot: 0 });
+      renderOrg();
+      startOrgThumbs();
+      showNotice(doc.numPages + "페이지 PDF를 열었습니다. 회전·삭제·순서 이동을 적용한 뒤 저장하세요.", "ok");
+    } catch (e) {
+      showNotice((e && e.message) || "PDF를 열지 못했습니다.", "err");
+    }
+  }
+
+  function renderOrg() {
+    var og = State.org;
+    var has = !!og.doc;
+    $("org-info").classList.toggle("is-hidden", !has);
+    $("org-toolbar").classList.toggle("is-hidden", !has);
+    $("org-actions").classList.toggle("is-hidden", !has);
+    var grid = $("org-grid");
+    grid.textContent = "";
+    if (!has) { $("org-thumb-note").textContent = ""; return; }
+    $("org-info-name").textContent = og.doc.name;
+    $("org-info-meta").textContent = og.doc.numPages + "페이지 · " + formatBytes(og.doc.size);
+    og.items.forEach(function (it, idx) {
+      var card = el("div", "page-card");
+      card.dataset.uid = it.uid;
+      card.dataset.idx = String(idx);
+      card.dataset.src = String(it.src);
+      card.draggable = true;
+      if (it.rot) card.appendChild(el("span", "rot-badge", it.rot + "° 회전"));
+      var th = el("div", "thumb");
+      var img = document.createElement("img");
+      img.alt = "원본 " + (it.src + 1) + "페이지 미리보기";
+      img.dataset.thumbSrc = String(it.src);
+      if (og.doc.thumbs[it.src]) { img.src = og.doc.thumbs[it.src]; }
+      else { img.style.display = "none"; th.appendChild(el("span", "ph", "불러오는 중…")); }
+      if (it.rot) img.style.transform = "rotate(" + it.rot + "deg) scale(" + (it.rot % 180 === 90 ? 0.75 : 1) + ")";
+      th.appendChild(img);
+      card.appendChild(th);
+      var cap = el("div", "page-cap");
+      cap.appendChild(el("span", "cap-label", "원본 " + (it.src + 1) + "쪽"));
+      card.appendChild(cap);
+      var acts = el("div", "org-acts");
+      var rotBtn = iconBtn("↻ 90°", "rotate", "90도 회전", State.busy);
+      rotBtn.title = "시계 방향으로 90° 회전";
+      acts.appendChild(rotBtn);
+      acts.appendChild(iconBtn("◀", "left", "앞으로 이동", State.busy || idx === 0));
+      acts.appendChild(iconBtn("▶", "right", "뒤로 이동", State.busy || idx === og.items.length - 1));
+      acts.appendChild(iconBtn("삭제", "delete", "페이지 삭제", State.busy, "is-danger"));
+      card.appendChild(acts);
+      grid.appendChild(card);
+    });
+    var deleted = og.doc.numPages - og.items.length;
+    $("org-count").textContent = og.items.length + "페이지" + (deleted > 0 ? " · " + deleted + "장 삭제됨" : "");
+    $("btn-org-save").disabled = State.busy || og.items.length === 0;
+    $("btn-org-rotate-all").disabled = State.busy || og.items.length === 0;
+    $("btn-org-reset").disabled = State.busy || !og.doc;
+  }
+
+  function startOrgThumbs() {
+    var doc = State.org.doc;
+    if (!doc) return;
+    var note = $("org-thumb-note");
+    renderThumbs(doc, function (srcIdx, url) {
+      document.querySelectorAll('#org-grid img[data-thumb-src="' + srcIdx + '"]').forEach(function (img) {
+        img.src = url;
+        img.style.display = "";
+        var ph = img.parentNode ? img.parentNode.querySelector(".ph") : null;
+        if (ph) ph.remove();
+      });
+    }, note);
+  }
+
+  function resetOrgItems() {
+    var og = State.org;
+    if (!og.doc) return;
+    og.items = [];
+    for (var i = 0; i < og.doc.numPages; i++) og.items.push({ uid: nextId("o"), src: i, rot: 0 });
+  }
+
+  async function runOrgSave() {
+    var og = State.org;
+    if (!og.doc) return;
+    if (!og.items.length) { showNotice("페이지를 최소 1장 남겨 주세요.", "warn"); return; }
+    await runJob("페이지 정리 저장 준비 중…", async function () {
+      var Lib = await ensurePdfLib();
+      var src = await Lib.PDFDocument.load(og.doc.bytes);
+      var out = await Lib.PDFDocument.create();
+      var n = og.items.length;
+      for (var i = 0; i < n; i++) {
+        checkCancel();
+        var it = og.items[i];
+        var copied = await out.copyPages(src, [it.src]);
+        var page = copied[0];
+        if (it.rot) page.setRotation(Lib.degrees(normalizeRotation(page.getRotation().angle + it.rot)));
+        out.addPage(page);
+        setProgress(0.92 * ((i + 1) / n), "페이지 배치 중… " + (i + 1) + " / " + n);
+        if (i % 5 === 4) await tick();
+      }
+      setProgress(0.96, "PDF 저장 중…");
+      await tick();
+      var bytes = await out.save();
+      var base = normalizeBaseName(og.doc.name, "document");
+      var name = base + "_정리.pdf";
+      var blob = new Blob([bytes], { type: "application/pdf" });
+      var rotated = og.items.filter(function (x) { return x.rot !== 0; }).length;
+      var deleted = og.doc.numPages - n;
+      setProgress(1, "완료");
+      showResult({
+        blob: blob, name: name, title: "페이지 정리 완료",
+        main: n + "페이지 PDF를 저장할 준비가 되었습니다.",
+        sub: "원본 " + og.doc.numPages + "페이지 중 " + deleted + "장 삭제 · " + rotated + "장 회전 · 순서 변경 반영",
+        pills: [
+          { text: "결과 " + formatBytes(blob.size), cls: "primary" },
+          { text: "원본 " + formatBytes(og.doc.size) },
+          { text: n + "페이지" }
+        ]
+      });
+    });
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     4. 이미지 → PDF
+     ══════════════════════════════════════════════════════════════ */
+
+  async function decodeImageFile(file) {
+    if (window.createImageBitmap) {
+      try {
+        var bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
+        return { source: bmp, w: bmp.width, h: bmp.height, close: function () { if (bmp.close) bmp.close(); } };
+      } catch (e) { /* Image 폴백 */ }
+    }
+    var url = URL.createObjectURL(file);
+    try {
+      var img = await new Promise(function (resolve, reject) {
+        var im = new Image();
+        im.onload = function () { resolve(im); };
+        im.onerror = function () { reject(new Error("decode")); };
+        im.src = url;
+      });
+      return { source: img, w: img.naturalWidth, h: img.naturalHeight, close: function () { URL.revokeObjectURL(url); } };
+    } catch (e) {
+      URL.revokeObjectURL(url);
+      throw new Error("‘" + file.name + "’ 이미지를 열지 못했습니다. 지원하지 않는 형식일 수 있습니다.");
+    }
+  }
+
+  async function inspectImage(file) {
+    var dec = await decodeImageFile(file);
+    try {
+      if (!dec.w || !dec.h) throw new Error("‘" + file.name + "’ 이미지 크기를 읽지 못했습니다.");
+      var maxEdge = 120;
+      var k = Math.min(1, maxEdge / Math.max(dec.w, dec.h));
+      var c = document.createElement("canvas");
+      c.width = Math.max(1, Math.round(dec.w * k));
+      c.height = Math.max(1, Math.round(dec.h * k));
+      var ctx = c.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(dec.source, 0, 0, c.width, c.height);
+      var thumb = c.toDataURL("image/jpeg", 0.8);
+      c.width = 0; c.height = 0;
+      return { w: dec.w, h: dec.h, mime: imageMimeOf(file), thumb: thumb };
+    } finally {
+      dec.close();
+    }
+  }
+
+  async function addImageFiles(fileList) {
+    var list = Array.prototype.slice.call(fileList || []);
+    if (!list.length || State.busy) return;
+    clearNotice();
+    var errs = [], added = 0;
+    for (var i = 0; i < list.length; i++) {
+      var f = list[i];
+      try {
+        if (!isImageFile(f)) throw new Error("‘" + f.name + "’은(는) JPG·PNG·WebP 이미지가 아닙니다.");
+        if (f.size > LIMITS.maxFileBytes) throw new Error("‘" + f.name + "’은(는) 100MB를 넘습니다.");
+        if (State.img.files.length >= LIMITS.maxImageFiles) throw new Error("한 번에 최대 " + LIMITS.maxImageFiles + "장까지 넣을 수 있습니다.");
+        var info = await inspectImage(f);
+        State.img.files.push({ id: nextId("i"), file: f, name: f.name, size: f.size, w: info.w, h: info.h, mime: info.mime, thumb: info.thumb });
+        added++;
+      } catch (e) {
+        errs.push((e && e.message) || String(e));
+      }
+    }
+    renderImgList();
+    if (errs.length) showNotice(errs.join(" "), "err");
+    else if (added) showNotice(added + "장의 이미지를 올렸습니다. 순서와 용지 설정을 고른 뒤 PDF로 만드세요.", "ok");
+  }
+
+  function renderImgList() {
+    var listEl = $("img-list");
+    if (!listEl) return;
+    listEl.textContent = "";
+    var files = State.img.files;
+    files.forEach(function (f, idx) {
+      var row = el("div", "img-card");
+      row.draggable = true;
+      row.dataset.iid = f.id;
+      row.dataset.idx = String(idx);
+      row.appendChild(el("span", "drag-handle", "⋮⋮"));
+      var th = el("div", "thumb");
+      var img = document.createElement("img");
+      img.alt = f.name + " 미리보기";
+      img.src = f.thumb;
+      th.appendChild(img);
+      row.appendChild(th);
+      var meta = el("div", "img-meta");
+      meta.appendChild(el("strong", "", f.name));
+      meta.appendChild(el("span", "", f.w + " × " + f.h + "px · " + formatBytes(f.size) + (f.mime === "image/png" ? " · PNG" : f.mime === "image/webp" ? " · WebP" : " · JPG")));
+      row.appendChild(meta);
+      var acts = el("div", "row-acts");
+      acts.appendChild(iconBtn("▲", "img-up", "위로 이동", State.busy || idx === 0));
+      acts.appendChild(iconBtn("▼", "img-down", "아래로 이동", State.busy || idx === files.length - 1));
+      acts.appendChild(iconBtn("✕", "img-remove", "이미지 빼기", State.busy, "is-danger"));
+      row.appendChild(acts);
+      listEl.appendChild(row);
+    });
+    $("img-list-empty").classList.toggle("is-hidden", files.length > 0);
+    $("img-summary").textContent = files.length + "장";
+    $("btn-img-clear").disabled = State.busy || files.length === 0;
+    $("btn-img-run").disabled = State.busy || files.length === 0;
+  }
+
+  async function runImgToPdf() {
+    var files = State.img.files;
+    if (!files.length) { showNotice("PDF로 만들 이미지를 먼저 올려 주세요.", "warn"); return; }
+    await runJob("이미지 → PDF 준비 중…", async function () {
+      var Lib = await ensurePdfLib();
+      var out = await Lib.PDFDocument.create();
+      var sizeOpt = $("img-size").value;
+      var marginMm = parseFloat($("img-margin").value) || 0;
+      var n = files.length;
+      for (var i = 0; i < n; i++) {
+        checkCancel();
+        setProgress(0.95 * (i / n), "이미지 " + (i + 1) + " / " + n + " 변환 중…");
+        await tick();
+        var entry = files[i];
+        var dec = await decodeImageFile(entry.file);
+        try {
+          var canvas = document.createElement("canvas");
+          canvas.width = dec.w;
+          canvas.height = dec.h;
+          var ctx = canvas.getContext("2d");
+          var keepPng = entry.mime === "image/png";
+          if (!keepPng) { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height); }
+          ctx.drawImage(dec.source, 0, 0, dec.w, dec.h);
+          var blob = await canvasToBlob(canvas, keepPng ? "image/png" : "image/jpeg", 0.92);
+          canvas.width = 0; canvas.height = 0;
+          var imgBytes = new Uint8Array(await blob.arrayBuffer());
+          var embedded = keepPng ? await out.embedPng(imgBytes) : await out.embedJpg(imgBytes);
+          var rect = computeImagePage(dec.w, dec.h, { size: sizeOpt, marginMm: marginMm });
+          var page = out.addPage([rect.pageW, rect.pageH]);
+          page.drawImage(embedded, { x: rect.x, y: rect.y, width: rect.drawW, height: rect.drawH });
+        } finally {
+          dec.close();
+        }
+      }
+      setProgress(0.97, "PDF 저장 중…");
+      await tick();
+      var bytes = await out.save();
+      var base = normalizeBaseName(files[0].name, "images");
+      var name = base + "_이미지.pdf";
+      var blobPdf = new Blob([bytes], { type: "application/pdf" });
+      var sizeLabel = { a4: "A4 세로", a4l: "A4 가로", a4auto: "A4 자동", original: "원본 크기" }[sizeOpt] || sizeOpt;
+      setProgress(1, "완료");
+      showResult({
+        blob: blobPdf, name: name, title: "이미지 → PDF 완성",
+        main: n + "장의 이미지를 " + n + "페이지 PDF로 만들었습니다.",
+        sub: "용지 " + sizeLabel + " · 여백 " + marginMm + "mm · 캔버스 재인코딩으로 EXIF·GPS 메타데이터 제거됨",
+        pills: [
+          { text: "결과 " + formatBytes(blobPdf.size), cls: "primary" },
+          { text: n + "페이지" },
+          { text: "EXIF 제거", cls: "ok" }
+        ]
+      });
+    });
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     5. 압축 · PDF → 이미지
+     ══════════════════════════════════════════════════════════════ */
+
+  async function loadCmpFile(file) {
+    if (State.busy) return;
+    clearNotice();
+    hideResult();
+    try {
+      setEngineBadge("loading", engineLoadingText());
+      var doc = await loadSinglePdf(file);
+      closeDoc(State.cmp.doc);
+      State.cmp.doc = doc;
+      renderCmp();
+      showNotice(doc.numPages + "페이지 PDF를 열었습니다. 작업 종류와 해상도를 고른 뒤 실행하세요.", "ok");
+    } catch (e) {
+      showNotice((e && e.message) || "PDF를 열지 못했습니다.", "err");
+    }
+  }
+
+  function renderCmp() {
+    var cmp = State.cmp;
+    var has = !!cmp.doc;
+    $("cmp-info").classList.toggle("is-hidden", !has);
+    if (has) {
+      $("cmp-info-name").textContent = cmp.doc.name;
+      $("cmp-info-meta").textContent = cmp.doc.numPages + "페이지 · " + formatBytes(cmp.doc.size);
+    }
+    $("opt-compress").classList.toggle("is-hidden", cmp.kind !== "compress");
+    $("opt-toimg").classList.toggle("is-hidden", cmp.kind !== "toimg");
+    var run = $("btn-cmp-run");
+    run.disabled = State.busy || !has;
+    run.textContent = cmp.kind === "compress" ? "PDF 압축 실행" : "PDF → 이미지 추출 (ZIP)";
+    document.querySelectorAll("[data-kind]").forEach(function (b) {
+      var on = b.dataset.kind === cmp.kind;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    document.querySelectorAll("[data-imgfmt]").forEach(function (b) {
+      var on = b.dataset.imgfmt === cmp.imgfmt;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  async function renderPdfPageToCanvas(pdfDoc, pageIndex, scaleWanted, cap) {
+    var page = await pdfDoc.getPage(pageIndex + 1);
+    var base = page.getViewport({ scale: 1 });
+    var sc = computeRenderScale(base.width, base.height, scaleWanted * 72, cap);
+    var vp = page.getViewport({ scale: sc.scale });
+    var canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(vp.width));
+    canvas.height = Math.max(1, Math.round(vp.height));
+    var ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    var task = page.render({ canvasContext: ctx, viewport: vp, canvas: canvas });
+    State.renderTask = task;
+    try {
+      await task.promise;
+    } catch (e) {
+      canvas.width = 0; canvas.height = 0;
+      if (State.cancelled) { var ce = new Error("__cancelled__"); ce.cancelled = true; throw ce; }
+      throw new Error("페이지를 그리지 못했습니다.");
+    } finally {
+      if (State.renderTask === task) State.renderTask = null;
+    }
+    return { canvas: canvas, baseW: base.width, baseH: base.height, capped: sc.capped };
+  }
+
+  async function runCompress() {
+    var cmp = State.cmp;
+    if (!cmp.doc) return;
+    await runJob("압축 준비 중…", async function () {
+      var Lib = await ensurePdfLib();
+      var dpi = parseInt($("cmp-dpi").value, 10) || 110;
+      var quality = clampNum($("cmp-quality").value, 30, 95, 70);
+      var n = cmp.doc.numPages;
+      var out = await Lib.PDFDocument.create();
+      var cappedCount = 0;
+      for (var i = 0; i < n; i++) {
+        checkCancel();
+        setProgress(0.95 * (i / n), "페이지 " + (i + 1) + " / " + n + " 압축 중…");
+        await tick();
+        var r = await renderPdfPageToCanvas(cmp.doc.pdfDoc, i, dpi / 72, COMPRESS_CAP);
+        if (r.capped) cappedCount++;
+        var jpgBlob = await canvasToBlob(r.canvas, "image/jpeg", quality / 100);
+        r.canvas.width = 0; r.canvas.height = 0;
+        var jpgBytes = new Uint8Array(await jpgBlob.arrayBuffer());
+        var emb = await out.embedJpg(jpgBytes);
+        var page = out.addPage([r.baseW, r.baseH]);
+        page.drawImage(emb, { x: 0, y: 0, width: r.baseW, height: r.baseH });
+      }
+      setProgress(0.97, "PDF 저장 중…");
+      await tick();
+      var bytes = await out.save();
+      var before = cmp.doc.size, after = bytes.length;
+      var pct = savingsPct(before, after);
+      var name = normalizeBaseName(cmp.doc.name, "document") + "_압축.pdf";
+      var blob = new Blob([bytes], { type: "application/pdf" });
+      setProgress(1, "완료");
+      showResult({
+        blob: blob, name: name, title: "PDF 압축 완료",
+        main: pct >= 0 ? ("용량을 " + Math.abs(pct) + "% 줄였습니다.") : ("결과가 원본보다 " + Math.abs(pct) + "% 커졌습니다."),
+        sub: "원본 " + formatBytes(before) + " → 결과 " + formatBytes(after) + " · " + dpi + "dpi · JPEG 품질 " + quality + "% · " + n + "페이지 · 글자 선택이 안 되는 이미지 PDF" + (cappedCount ? " · " + cappedCount + "페이지 해상도 상한 적용" : ""),
+        pills: [
+          { text: "원본 " + formatBytes(before) },
+          { text: "결과 " + formatBytes(after), cls: "primary" },
+          { text: formatPct(pct), cls: pct >= 0 ? "ok" : "warn" }
+        ],
+        warn: pct < 0 ? "원본보다 커졌습니다. 이미 가벼운 PDF라면 해상도나 JPEG 품질을 낮춰 다시 시도해 보세요." : ""
+      });
+    });
+  }
+
+  async function runToImages() {
+    var cmp = State.cmp;
+    if (!cmp.doc) return;
+    await runJob("PDF → 이미지 변환 준비 중…", async function () {
+      var dpi = parseInt($("img-dpi").value, 10) || 150;
+      var fmt = cmp.imgfmt;
+      var n = cmp.doc.numPages;
+      var base = normalizeBaseName(cmp.doc.name, "document");
+      var files = [];
+      for (var i = 0; i < n; i++) {
+        checkCancel();
+        setProgress(0.95 * (i / n), "페이지 " + (i + 1) + " / " + n + " 이미지로 그리는 중…");
+        await tick();
+        var r = await renderPdfPageToCanvas(cmp.doc.pdfDoc, i, dpi / 72, TOIMG_CAP);
+        var mime = fmt === "png" ? "image/png" : "image/jpeg";
+        var b = await canvasToBlob(r.canvas, mime, fmt === "png" ? undefined : 0.92);
+        r.canvas.width = 0; r.canvas.height = 0;
+        var data = new Uint8Array(await b.arrayBuffer());
+        files.push({ name: imageFileName(base, i + 1, n, fmt === "png" ? "png" : "jpg"), data: data });
+      }
+      setProgress(0.97, "ZIP으로 묶는 중…");
+      await tick();
+      var zip = buildZip(files, new Date());
+      var blob = new Blob([zip], { type: "application/zip" });
+      var zname = base + "_이미지.zip";
+      setProgress(1, "완료");
+      showResult({
+        blob: blob, name: zname, title: "PDF → 이미지 추출 완료",
+        main: n + "페이지를 " + (fmt === "png" ? "PNG" : "JPG") + " " + n + "장으로 뽑아 ZIP에 담았습니다.",
+        sub: "해상도 " + dpi + "dpi · " + files[0].name + " ~ " + files[n - 1].name,
+        pills: [
+          { text: "ZIP " + formatBytes(blob.size), cls: "primary" },
+          { text: n + "장" },
+          { text: (fmt === "png" ? "PNG" : "JPG") + " " + dpi + "dpi" }
+        ]
+      });
+    });
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     초기화 · 이벤트 연결
+     ══════════════════════════════════════════════════════════════ */
+
+  function init() {
+    wireDropzone("merge-drop", "merge-input", "btn-merge-pick", addMergeFiles);
+    wireDropzone("split-drop", "split-input", "btn-split-pick", function (fs) { loadSplitFile(fs[0]); });
+    wireDropzone("org-drop", "org-input", "btn-org-pick", function (fs) { loadOrgFile(fs[0]); });
+    wireDropzone("img-drop", "img-input", "btn-img-pick", addImageFiles);
+    wireDropzone("cmp-drop", "cmp-input", "btn-cmp-pick", function (fs) { loadCmpFile(fs[0]); });
+
+    document.querySelectorAll(".tab").forEach(function (b) {
+      b.addEventListener("click", function () { setTab(b.dataset.tab); });
+      b.addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        e.preventDefault();
+        var i = TABS.indexOf(b.dataset.tab);
+        var next = TABS[(i + (e.key === "ArrowRight" ? 1 : TABS.length - 1)) % TABS.length];
+        setTab(next);
+        var nb = document.querySelector('.tab[data-tab="' + next + '"]');
+        if (nb) nb.focus();
+      });
+    });
+
+    attachDrag($("merge-files"), "file");
+    attachDrag($("merge-pages"), "page");
+    attachDrag($("img-list"), "img");
+    attachDrag($("org-grid"), "org");
+
+    /* 합치기 */
+    $("merge-files").addEventListener("click", function (e) {
+      var btn = e.target.closest("button[data-act]");
+      if (!btn || State.busy) return;
+      var row = btn.closest(".file-row");
+      var fid = row.dataset.fid;
+      var order = fileOrder(State.merge.pages);
+      var i = order.indexOf(fid);
+      var act = btn.dataset.act;
+      if (act === "file-up" && i > 0) State.merge.pages = moveFileBlock(State.merge.pages, fid, order[i - 1], -1);
+      else if (act === "file-down" && i >= 0 && i < order.length - 1) State.merge.pages = moveFileBlock(State.merge.pages, fid, order[i + 1], +1);
+      else if (act === "file-remove") {
+        State.merge.pages = State.merge.pages.filter(function (x) { return x.fid !== fid; });
+        State.merge.files = State.merge.files.filter(function (f) { return f.id !== fid; });
+      }
+      renderMerge();
+    });
+    $("merge-pages").addEventListener("click", function (e) {
+      var btn = e.target.closest("button[data-act]");
+      if (!btn || State.busy) return;
+      var row = btn.closest(".page-row");
+      var idx = parseInt(row.dataset.idx, 10);
+      var act = btn.dataset.act;
+      if (act === "page-up") State.merge.pages = moveBy(State.merge.pages, idx, -1);
+      else if (act === "page-down") State.merge.pages = moveBy(State.merge.pages, idx, +1);
+      renderMerge();
+    });
+    $("btn-merge-clear").addEventListener("click", function () {
+      if (State.busy) return;
+      State.merge.files = [];
+      State.merge.pages = [];
+      clearNotice();
+      hideResult();
+      renderMerge();
+    });
+    $("btn-merge").addEventListener("click", function () { runMerge(); });
+
+    /* 분할·추출 */
+    $("btn-split-change").addEventListener("click", function () { if (!State.busy) $("split-input").click(); });
+    $("split-grid").addEventListener("click", function (e) {
+      var card = e.target.closest(".page-card");
+      if (!card) return;
+      toggleSplitPage(parseInt(card.dataset.idx, 10));
+    });
+    $("split-grid").addEventListener("keydown", function (e) {
+      if (e.key !== " " && e.key !== "Enter") return;
+      var card = e.target.closest(".page-card");
+      if (!card) return;
+      e.preventDefault();
+      toggleSplitPage(parseInt(card.dataset.idx, 10));
+    });
+    $("btn-split-all").addEventListener("click", function () { setSplitSelection(function () { return true; }); });
+    $("btn-split-none").addEventListener("click", function () { setSplitSelection(function () { return false; }); });
+    $("btn-split-invert").addEventListener("click", function () { setSplitSelection(function (on) { return !on; }); });
+    $("btn-split-range").addEventListener("click", applySplitRange);
+    $("split-range").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); applySplitRange(); } });
+    $("btn-split-extract").addEventListener("click", function () { runSplitExtract(); });
+    $("btn-split-individual").addEventListener("click", function () { runSplitIndividual(); });
+
+    /* 페이지 정리 */
+    $("btn-org-change").addEventListener("click", function () { if (!State.busy) $("org-input").click(); });
+    $("org-grid").addEventListener("click", function (e) {
+      var btn = e.target.closest("button[data-act]");
+      if (!btn || State.busy) return;
+      var card = btn.closest(".page-card");
+      var idx = parseInt(card.dataset.idx, 10);
+      var act = btn.dataset.act;
+      var items = State.org.items;
+      if (!items[idx]) return;
+      if (act === "rotate") items[idx].rot = addRotation(items[idx].rot, 90);
+      else if (act === "left" && idx > 0) State.org.items = moveBy(items, idx, -1);
+      else if (act === "right" && idx < items.length - 1) State.org.items = moveBy(items, idx, +1);
+      else if (act === "delete") State.org.items = items.filter(function (_, i) { return i !== idx; });
+      renderOrg();
+    });
+    $("btn-org-rotate-all").addEventListener("click", function () {
+      if (State.busy || !State.org.doc) return;
+      State.org.items.forEach(function (it) { it.rot = addRotation(it.rot, 90); });
+      renderOrg();
+    });
+    $("btn-org-reset").addEventListener("click", function () {
+      if (State.busy || !State.org.doc) return;
+      resetOrgItems();
+      renderOrg();
+      clearNotice();
+    });
+    $("btn-org-save").addEventListener("click", function () { runOrgSave(); });
+
+    /* 이미지 → PDF */
+    $("img-list").addEventListener("click", function (e) {
+      var btn = e.target.closest("button[data-act]");
+      if (!btn || State.busy) return;
+      var row = btn.closest(".img-card");
+      var idx = parseInt(row.dataset.idx, 10);
+      var act = btn.dataset.act;
+      if (act === "img-up") State.img.files = moveBy(State.img.files, idx, -1);
+      else if (act === "img-down") State.img.files = moveBy(State.img.files, idx, +1);
+      else if (act === "img-remove") State.img.files = State.img.files.filter(function (_, i) { return i !== idx; });
+      renderImgList();
+    });
+    $("btn-img-clear").addEventListener("click", function () {
+      if (State.busy) return;
+      State.img.files = [];
+      clearNotice();
+      hideResult();
+      renderImgList();
+    });
+    $("btn-img-run").addEventListener("click", function () { runImgToPdf(); });
+
+    /* 압축 · PDF → 이미지 */
+    $("btn-cmp-change").addEventListener("click", function () { if (!State.busy) $("cmp-input").click(); });
+    document.querySelectorAll("[data-kind]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (State.busy) return;
+        State.cmp.kind = b.dataset.kind;
+        clearNotice();
+        hideResult();
+        renderCmp();
+      });
+    });
+    document.querySelectorAll("[data-imgfmt]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (State.busy) return;
+        State.cmp.imgfmt = b.dataset.imgfmt;
+        renderCmp();
+      });
+    });
+    $("cmp-quality").addEventListener("input", function () {
+      $("cmp-quality-val").textContent = $("cmp-quality").value + "%";
+    });
+    $("btn-cmp-run").addEventListener("click", function () {
+      if (State.cmp.kind === "compress") runCompress();
+      else runToImages();
+    });
+
+    /* 진행률 취소 · 다운로드 */
+    $("btn-cancel").addEventListener("click", function () {
+      if (!State.busy) return;
+      State.cancelled = true;
+      $("prog-label").textContent = "취소하는 중…";
+      if (State.renderTask) { try { State.renderTask.cancel(); } catch (e) { /* noop */ } }
+    });
+    $("btn-download").addEventListener("click", function () {
+      if (State.result && State.result.blob) downloadBlob(State.result.blob, State.result.name);
+    });
+
+    /* 페이지 밖으로 파일을 떨어뜨렸을 때 브라우저가 파일을 여는 것 방지 */
+    window.addEventListener("dragover", function (e) { e.preventDefault(); });
+    window.addEventListener("drop", function (e) { e.preventDefault(); });
+
+    renderMerge();
+    renderSplit();
+    renderOrg();
+    renderImgList();
+    renderCmp();
+    setEngineBadge("", "엔진 대기 중 · 문서는 기기 안에서만 처리됩니다");
+  }
+
+  /* 검증용 API */
+  window.__PDF = {
+    CORE: {
+      ENGINE_CDN: ENGINE_CDN, LIMITS: LIMITS,
+      parsePageRange: parsePageRange, formatPageList: formatPageList,
+      moveItem: moveItem, moveBy: moveBy, moveFileBlock: moveFileBlock, fileOrder: fileOrder,
+      normalizeRotation: normalizeRotation, addRotation: addRotation,
+      computeImagePage: computeImagePage, computeRenderScale: computeRenderScale,
+      normalizeBaseName: normalizeBaseName, formatBytes: formatBytes, savingsPct: savingsPct, formatPct: formatPct,
+      padNum: padNum, pagePadWidth: pagePadWidth, individualPdfName: individualPdfName, imageFileName: imageFileName,
+      crc32: crc32, buildZip: buildZip, uniqueNames: uniqueNames, hasPdfMagic: hasPdfMagic, clampNum: clampNum
+    },
+    state: State,
+    setTab: setTab,
+    ensurePdfLib: ensurePdfLib,
+    ensurePdfjs: ensurePdfjs
+  };
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
+</body>
+</html>
