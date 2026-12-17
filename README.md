@@ -1,6 +1,6 @@
 # 📄 무료 PDF 보안 도구 — 합치기 · 분할 · 페이지 정리 · 압축 · 이미지↔PDF (웹도구 5호)
 
-**배포 주소 (2026-12-17 배포·라이브 검증 완료): <https://yunhaer.github.io/pdf-tools/>** (GitHub Pages, `main` 브랜치 루트, Enforce HTTPS 켜짐)
+**배포 주소 (2026-12-17 배포·라이브 검증 완료): <https://yunhaer.com/pdf-tools/>** (GitHub Pages, `main` 브랜치 루트, Enforce HTTPS 켜짐)
 `canonical`·`og:url`·`og:image`·`robots.txt`·`sitemap.xml`·JSON-LD가 모두 이 주소 기준으로 맞춰져 있습니다.
 
 계약서·신분증 사본·이력서·세금 서류를 **외부 서버에 올리지 않고 100% 브라우저 안에서만** 처리하는 올인원 PDF 도구입니다.
@@ -168,7 +168,7 @@ python3 web-tools/pdf-tools-tests/make_og.py
    ```
 2. 저장소 **Settings → Pages** → Source: `Deploy from a branch` / `main` / `/ (root)` → Save
    (또는 `gh api -X POST repos/yunhaer/pdf-tools/pages -f source[branch]=main -f source[path]=/`)
-3. 1~2분 뒤 <https://yunhaer.github.io/pdf-tools/> 접속 확인. 4호(`ai-upscaler`)·6호(`thumb-maker`) 푸터에 5호 링크가 이미 준비되어 있는지 배포 후 확인합니다.
+3. 1~2분 뒤 <https://yunhaer.com/pdf-tools/> 접속 확인. 4호(`ai-upscaler`)·6호(`thumb-maker`) 푸터에 5호 링크가 이미 준비되어 있는지 배포 후 확인합니다.
 4. 저장소 이름을 `pdf-tools`가 아닌 다른 이름으로 만들면 주소 5곳(`index.html` 의 `canonical`·`og:url`·`og:image`·`twitter:image`, JSON-LD의 `url`, `privacy.html` 의 `canonical`, `robots.txt` 의 `Sitemap`, `sitemap.xml` 의 `loc` 2개)을 함께 바꿔야 합니다.
 
 ## 8. 주의
