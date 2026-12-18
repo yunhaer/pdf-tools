@@ -410,6 +410,54 @@
   }
   @media print{ .site-header,.ad-slot,.btn,.seg,.tabs,.dropzone,.tool-top,#progress,.icon-btn{ display:none !important; } body{ background:#fff; } }
 </style>
+<style id="common-disclaimer-css">
+  /* ── 공통 면책·공식 출처 (2026-12-18) ── */
+  .tool-disclaimer{
+    box-sizing:border-box;
+    max-width:100%;
+    margin:18px 0 0;
+    padding:15px 18px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-left:4px solid var(--primary);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    color:var(--text);
+    font-size:.86rem;
+    line-height:1.7;
+    overflow-wrap:anywhere;
+    word-break:keep-all;
+  }
+  .tool-disclaimer h2{
+    display:block;
+    margin:0 0 6px;
+    padding:0;
+    border:0;
+    font-size:.98rem;
+    font-weight:800;
+    letter-spacing:-.02em;
+    color:var(--text);
+  }
+  .tool-disclaimer p{
+    margin:0 0 6px;
+    font-size:.86rem;
+    line-height:1.7;
+    color:var(--muted);
+  }
+  .tool-disclaimer p:last-child{ margin-bottom:0; }
+  .tool-disclaimer strong{ color:var(--text); font-weight:700; }
+  .tool-disclaimer .tool-disclaimer-main{ color:var(--text); }
+  .tool-disclaimer a{
+    color:var(--primary);
+    text-decoration:underline;
+    text-underline-offset:2px;
+  }
+  @media (max-width:480px){
+    .tool-disclaimer{ padding:13px 13px; font-size:.81rem; }
+    .tool-disclaimer h2{ font-size:.93rem; }
+    .tool-disclaimer p{ font-size:.81rem; }
+  }
+</style>
 </head>
 <body>
 <a class="skip" href="#tool">PDF 도구로 바로 가기</a>
@@ -710,6 +758,14 @@
       <button type="button" class="btn btn-primary btn-lg" id="btn-download">⬇ 결과 다운로드</button>
       <span class="dl-name" id="dl-name"></span>
     </div>
+  </section>
+
+  <!-- common-disclaimer 2026-12-18: 비전문가 제작·참고용 면책 + 공식 출처 -->
+  <section class="tool-disclaimer" id="tool-disclaimer" aria-label="면책 안내 및 공식 출처">
+    <h2>면책 안내 · 공식 출처</h2>
+    <p class="tool-disclaimer-main"><strong>비전문가가 제작한 단순 모의 계산(참고)용 도구이며, 법적·세무·투자 효력이 없습니다.</strong> 최종 신고·투자·계약·법적 판단 전에 반드시 공식 기관 또는 전문가에게 다시 확인하세요.</p>
+    <p class="tool-disclaimer-src"><strong>공식 출처</strong> — 브라우저 내 로컬 처리(서버 전송 없음) · <a href="https://pdf-lib.js.org/" target="_blank" rel="noopener">pdf-lib</a>(PDF 생성·편집 엔진 문서) · <a href="https://mozilla.github.io/pdf.js/" target="_blank" rel="noopener">PDF.js</a>(PDF 보기·렌더링 엔진 문서)</p>
+    <p class="tool-disclaimer-note">PDF와 이미지는 서버로 전송·저장되지 않고 브라우저 안에서만 처리됩니다. 결과 파일은 저장 전에 열어 확인하세요.</p>
   </section>
 
   <section class="card guide" id="guide-card">
